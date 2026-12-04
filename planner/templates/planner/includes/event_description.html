@@ -1,4 +1,1 @@
-<details class="event-description">
-  <summary aria-label="Description for {{ event.name }}" title="Show event description"><span aria-hidden="true">i</span></summary>
-  <div class="event-description-text">{{ event.description|default:"No description added yet." }}</div>
-</details>
+<button type="button" class="event-description" aria-label="Description for {{ event.name }}" aria-haspopup="dialog" title="Show event description" data-event-name="{{ event.name }}" data-event-description="{{ event.description|default:'No description added yet.' }}"><span aria-hidden="true">i</span></button>
