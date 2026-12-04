@@ -1,0 +1,33 @@
+/* Shared close control for every app modal. SVG avoids font baseline offsets. */
+dialog button.modal-close {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--muted);
+  cursor: pointer;
+  box-shadow: none;
+  outline: none;
+}
+dialog button.modal-close svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+dialog button.modal-close:hover { background: var(--cream); color: var(--ink); }
+dialog button.modal-close:focus-visible { outline: none; border-color: var(--green); background: var(--cream); color: var(--green); box-shadow: none; }
+.event-description-dialog > .modal-close { float: right; }
