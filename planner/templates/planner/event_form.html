@@ -2,14 +2,13 @@
 {% block title %}{% if event %}Edit {{ event.name }}{% else %}Add an event{% endif %} · Plan2Wed{% endblock %}
 {% block content %}
 <main class="page dashboard">
-  <div class="heading-row"><div><a class="muted" href="{% if event %}{% url 'event_detail' event.id %}{% else %}{% url 'member_portal' %}#events{% endif %}" style="font-size:13px">← Back to your wedding plan</a><div class="eyebrow" style="margin-top:20px">Wedding plan</div><h1>{% if event %}Update event{% else %}Add an event{% endif %}</h1><p class="muted" style="margin:0">Track the event date, venue, and costs. Shopping list amounts will be included automatically.</p></div></div>
+  <div class="heading-row"><div><a class="muted" href="{% if event %}{% url 'event_detail' event.id %}{% else %}{% url 'member_portal' %}#events{% endif %}" style="font-size:13px">← Back to your wedding plan</a><div class="eyebrow" style="margin-top:20px">Wedding plan</div><h1>{% if event %}{{ event.name }}{% else %}Add an event{% endif %} <button type="button" class="event-description-trigger" aria-label="Edit event description" aria-haspopup="dialog" title="Edit event description" onclick="document.getElementById('edit-description-dialog').showModal()"><span aria-hidden="true">i</span></button></h1><p class="muted" style="margin:0">Track the event date, venue, and costs. Shopping list amounts will be included automatically.</p></div></div>
   {% if not event %}<p><a class="status-select" href="{% url 'event_catalogue' %}">Browse suggested events & shopping checklists</a></p>{% endif %}
   <section class="card form-card"><form method="post">{% csrf_token %}
     {% for field in form %}
     {% if field.name == 'name' %}<fieldset class="details-section"><legend>Event details</legend><div class="details-grid">{% elif field.name == 'other_spent' %}</div></fieldset><fieldset class="details-section"><legend>Costs &amp; notes</legend><div class="details-grid">{% endif %}
-    <div class="field{% if field.name == 'notes' or field.name == 'description' %} details-wide{% endif %}">
+    <div {% if field.name == 'description' %}style="display:contents"{% endif %} class="field{% if field.name == 'notes' or field.name == 'description' %} details-wide{% endif %}">
       {% if field.name == 'description' %}
-        <span class="description-label">{{ field.label }}</span><button type="button" class="event-description-trigger" aria-label="Edit event description" aria-haspopup="dialog" title="Edit event description" onclick="document.getElementById('edit-description-dialog').showModal()"><span aria-hidden="true">i</span></button>
         <dialog id="edit-description-dialog" class="guest-picker-dialog description-dialog" aria-labelledby="edit-description-title">
           <div class="guest-picker-heading"><h2 id="edit-description-title">Event description</h2><button type="button" class="guest-picker-close" aria-label="Close event description" onclick="this.closest('dialog').close()">&times;</button></div>
           <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
