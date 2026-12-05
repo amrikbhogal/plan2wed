@@ -416,6 +416,16 @@ def event_catalogue(request, template_id=None):
     if member is None:
         return redirect('member_portal')
     budget = getattr(member, 'wedding_budget', None)
+    target_event = None
+    if request.GET.get('event'):
+        target_event = get_object_or_404(WeddingEvent, pk=request.GET['event'] if request.GET['event'].isdigit() else None, budget__member=member)
+    if template_id is None and target_event:
+        template = EventTemplate.objects.filter(is_published=True, pk=target_event.event_template_id).first()
+        if template is None:
+            name = 'Anand Karaj' if target_event.is_wedding_day else 'Reception' if target_event.is_wedding_meal else target_event.name
+            template = events_named(EventTemplate.objects.filter(is_published=True), name).first()
+        if template:
+            return redirect(f"{reverse('event_template_detail', args=[template.pk])}?event={target_event.pk}")
     managed_names = ['anand karaj']
     if budget and budget.has_separate_meal:
         managed_names.append('reception')
@@ -437,15 +447,20 @@ def event_catalogue(request, template_id=None):
         query = request.GET.get('q', '').strip()[:160]
         if query:
             templates = templates.filter(Q(name__icontains=query) | Q(description__icontains=query))
-        return render(request, 'planner/event_catalogue.html', {'templates': templates, 'query': query})
+        return render(request, 'planner/event_catalogue.html', {'templates': templates, 'query': query, 'target_event': target_event})
     template = get_object_or_404(EventTemplate.objects.prefetch_related('shopping_suggestions'), pk=template_id, is_published=True)
-    if template.name.strip().lower() in managed_names:
+    if template.name.strip().lower() in managed_names and target_event is None:
         messages.info(request, 'This event is managed through your wedding details. Wedding Day is your Anand Karaj; use that event or your Reception event to manage guests and shopping.')
         return redirect('event_catalogue')
     initial = {'items': list(template.shopping_suggestions.values_list('pk', flat=True))}
-    if request.GET.get('event', '').isdigit():
-        initial['event'] = get_object_or_404(WeddingEvent, pk=request.GET['event'], budget__member=member).pk
+    if target_event:
+        initial['event'] = target_event.pk
     form = EventTemplatePlanForm(request.POST if request.method == 'POST' else None, member=member, template=template, initial=initial)
+    if target_event:
+        form.fields['event'].disabled = True
+        form.fields['event'].required = True
+        form.fields['event'].empty_label = None
+        form.fields.pop('event_date')
     if request.method == 'POST' and form.is_valid():
         with transaction.atomic():
             event = form.cleaned_data['event']
@@ -470,7 +485,7 @@ def event_catalogue(request, template_id=None):
                     added += 1
         messages.success(request, f'{added} suggested items added to {event.name}. Quantities and costs can be updated in its shopping list.')
         return redirect('event_shopping_list', event_id=event.pk)
-    return render(request, 'planner/event_template_detail.html', {'template': template, 'form': form})
+    return render(request, 'planner/event_template_detail.html', {'template': template, 'form': form, 'target_event': target_event})
 
 
 @never_cache

@@ -19,7 +19,7 @@
   <div class="heading-row"><div><a class="muted" href="{% url 'event_detail' event.id %}" style="font-size:13px">← Back to event</a><div class="eyebrow" style="margin-top:20px">Wedding event</div><h1>{{ event.name }}</h1><p class="muted" style="margin:0">{% if event.event_date %}{{ event.event_date|date:'F j, Y' }} · {% endif %}Shopping list for this event.</p></div></div>
   <section class="stats"><div class="stat"><div class="stat-label">Purchased total · counted as spent</div><div class="stat-value">{{ purchased_total|floatformat:2 }}</div></div><div class="stat"><div class="stat-label">To buy · counted as pending</div><div class="stat-value">{{ pending_total|floatformat:2 }}</div></div></section>
   <p class="muted">Totals cover all shopping lists in this event.{% if unpriced_count %} {{ unpriced_count }} item{{ unpriced_count|pluralize }} not priced yet; their costs are excluded until entered.{% endif %} Committed means purchased; pending means still to buy.</p>
-  <form method="get" class="card"><label for="shopping-list-filter">Category</label><select id="shopping-list-filter" name="list"><option value="">All categories</option>{% for value,label in list_choices %}<option value="{{ value }}" {% if selected_list == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select> <button class="button" type="submit">Show category</button></form>
+  <form method="get" class="card"><div class="field"><label for="shopping-list-filter">Category</label><select id="shopping-list-filter" name="list"><option value="">All categories</option>{% for value,label in list_choices %}<option value="{{ value }}" {% if selected_list == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="form-actions"><button class="button" type="submit">Show category</button></div></form>
   {% if item_groups %}
   <div id="category-controls" class="category-controls" hidden><button class="status-select" type="button" data-categories-open="true">Expand all</button><button class="status-select" type="button" data-categories-open="false">Collapse all</button></div>
   <section id="shopping-categories" aria-label="Shopping items by category">
@@ -33,7 +33,7 @@
     {% endfor %}
   </section>
   {% else %}<section class="table-card"><div class="empty"><strong>{% if selected_list %}No items in this category{% else %}Your list is empty{% endif %}</strong>Add the items you need for this event below.</div></section>{% endif %}
-  <p><a class="status-select" href="{% url 'event_catalogue' %}">Browse event shopping suggestions</a></p>
+  <p><a class="status-select" href="{% url 'event_catalogue' %}?event={{ event.pk }}">Browse event shopping suggestions</a></p>
   <p><a class="button" href="{% url 'shopping_management' %}?event={{ event.pk }}{% if selected_list %}&amp;list={{ selected_list }}{% endif %}#shopping-import">Import shopping list</a></p>
   <section id="receipt-scan" class="card form-card">
     <h2>Scan receipt</h2>
