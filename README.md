@@ -297,3 +297,7 @@ Signed-in members can open **Plan2Wed help** on account pages. Choose a topic or
 The help bot runs entirely in the browser, with no AI provider, API key, external requests or AI usage charges. It does not read wedding records or change plans. The conversation lasts for the current page only; **New chat** clears it. No additional configuration, dependency or database migration is needed.
 
 Run help bot matching and interaction checks with `node --test planner/js_tests/help_bot.test.cjs`.
+
+### Sikh wedding homepage artwork
+
+`planner/static/planner/sikh_wedding_illustration.png` was created for Plan2Wed with the built-in image-generation tool. Prompt: an original antique-gold line illustration of a Sikh bride and groom outside a fictional Gurdwara, with family groups, covered heads, floral accents and a transparent background. It replaces the procession and is displayed without cropping on phones. No third-party stock image was used or stock licence purchased. Generated-output use is subject to [OpenAI’s terms](https://openai.com/policies/terms-of-use/); this is not a claim that the image is public domain or exclusive.
