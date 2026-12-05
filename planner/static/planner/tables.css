@@ -1,0 +1,49 @@
+/* Keep table text readable on desktop and phones without changing print layouts. */
+@media screen {
+  table th {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  table td {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  table th,
+  table td {
+    padding: 18px 20px;
+  }
+
+  table td .muted,
+  table td .email,
+  table td .status-pill,
+  table td small {
+    font-size: 14px;
+  }
+
+  table .button,
+  table .status-select {
+    font-size: 15px;
+  }
+
+  @media (max-width: 760px) {
+    table th,
+    table td {
+      padding: 16px 14px;
+    }
+
+    /* Let wide tables scroll inside their card instead of shrinking the text. */
+    .table-card {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    table input,
+    table select,
+    table select.status-select,
+    table textarea {
+      font-size: 16px;
+    }
+  }
+}
