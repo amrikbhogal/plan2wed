@@ -78,3 +78,23 @@ class EventShoppingSuggestionTests(TestCase):
                 self.assertEqual(self.client.get(url).status_code, 404)
                 self.assertEqual(self.client.post(url, {'items': [self.suggestion.pk]}).status_code, 404)
         self.assertFalse(event.shopping_items.exists())
+
+
+class EventOrderReferenceTests(TestCase):
+    def test_seeded_sequence_and_unspecified_events_sort_last(self):
+        custom = EventTemplate.objects.create(name='AAA custom event')
+        names = list(EventTemplate.objects.values_list('name', flat=True))
+        self.assertLess(names.index('Baraat'), names.index('Milni'))
+        self.assertLess(names.index('Milni'), names.index('Anand Karaj'))
+        self.assertLess(names.index('Anand Karaj'), names.index('Reception'))
+        self.assertEqual(names[-1], custom.name)
+
+    def test_administrator_can_change_sequence(self):
+        from .forms import EventTemplateAdminForm
+
+        form = EventTemplateAdminForm(data={'name': 'Custom first event', 'order_reference': 1})
+        self.assertTrue(form.is_valid(), form.errors)
+        template = form.save()
+        self.assertEqual(template.order_reference, 1)
+        invalid = EventTemplateAdminForm(data={'name': 'Invalid order', 'order_reference': 0})
+        self.assertFalse(invalid.is_valid())

@@ -429,7 +429,7 @@ class DirectoryVenueAdminForm(forms.ModelForm):
 class EventTemplateAdminForm(forms.ModelForm):
     class Meta:
         model = EventTemplate
-        fields = ['name', 'description', 'guidance', 'source_url', 'is_published']
+        fields = ['name', 'order_reference', 'description', 'guidance', 'source_url', 'is_published']
         widgets = {'description': forms.Textarea(attrs={'rows': 3}), 'guidance': forms.Textarea(attrs={'rows': 3})}
         labels = {'is_published': 'Published (visible to members)'}
 

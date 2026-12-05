@@ -4,16 +4,17 @@
 <main class="page dashboard">
 <div class="heading-row"><div><a class="muted" href="{% url 'member_portal' %}#events">← Back to your wedding plan</a><div class="eyebrow" style="margin-top:20px">Explore</div><h1>Suggested events</h1><p class="muted">Choose events and shopping ideas that suit your family.</p></div><a class="button" href="{% url 'event_add' %}">Add your own event</a></div>
 <section class="card"><form method="get" class="search">{% if target_event %}<input type="hidden" name="event" value="{{ target_event.pk }}">{% endif %}<label for="event-search">Find an event</label><input id="event-search" type="search" name="q" value="{{ query }}" maxlength="160"><button class="button" type="submit">Search</button></form></section>
-<p class="muted">These are optional planning suggestions. Punjabi customs vary between families and are distinct from the Sikh marriage ceremony. Confirm arrangements with your family and Gurdwara where relevant.</p>
-<section class="table-card suggested-events"><table><colgroup><col class="event-column"><col class="about-column"><col class="shopping-column"><col class="choose-column"></colgroup><thead><tr><th scope="col">Event</th><th scope="col">About</th><th scope="col">Shopping ideas</th><th scope="col">Choose</th></tr></thead><tbody>
-{% for template in templates %}<tr{% if template.already_in_plan or template.managed_in_details %} class="event-in-plan"{% endif %}><td data-label="Event"><strong>{{ template.name }}</strong></td><td data-label="About">{{ template.description }}</td><td data-label="Shopping ideas">{{ template.shopping_suggestions.count }} suggested item{{ template.shopping_suggestions.count|pluralize }}</td><td data-label="Choose">{% if target_event %}<a class="button" href="{% url 'event_template_detail' template.pk %}?event={{ target_event.pk }}">Browse shopping suggestions</a>{% elif template.managed_in_details %}<button class="button" type="button" disabled>Managed in wedding details</button>{% elif template.already_in_plan %}<button class="button" type="button" disabled>Already in your plan</button>{% else %}<a class="button" href="{% url 'event_template_detail' template.pk %}">Review event & checklist</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No suggested events found. You can add your own event or try a different search.</td></tr>{% endfor %}
+<p class="muted">Order references show a typical sequence, not a required religious order. These are optional planning suggestions. Punjabi customs vary between families and are distinct from the Sikh marriage ceremony. Confirm arrangements with your family and Gurdwara where relevant.</p>
+<section class="table-card suggested-events"><table><colgroup><col class="order-column"><col class="event-column"><col class="about-column"><col class="shopping-column"><col class="choose-column"></colgroup><thead><tr><th scope="col">Order reference</th><th scope="col">Event</th><th scope="col">About</th><th scope="col">Shopping ideas</th><th scope="col">Choose</th></tr></thead><tbody>
+{% for template in templates %}<tr{% if template.already_in_plan or template.managed_in_details %} class="event-in-plan"{% endif %}><td data-label="Order reference">{{ template.order_reference|default_if_none:"—" }}</td><td data-label="Event"><strong>{{ template.name }}</strong></td><td data-label="About">{{ template.description }}</td><td data-label="Shopping ideas">{{ template.shopping_suggestions.count }} suggested item{{ template.shopping_suggestions.count|pluralize }}</td><td data-label="Choose">{% if target_event %}<a class="button" href="{% url 'event_template_detail' template.pk %}?event={{ target_event.pk }}">Browse shopping suggestions</a>{% elif template.managed_in_details %}<button class="button" type="button" disabled>Managed in wedding details</button>{% elif template.already_in_plan %}<button class="button" type="button" disabled>Already in your plan</button>{% else %}<a class="button" href="{% url 'event_template_detail' template.pk %}">Review event & checklist</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No suggested events found. You can add your own event or try a different search.</td></tr>{% endfor %}
 </tbody></table></section></main>
 <style>
   .suggested-events table{table-layout:fixed;min-width:0}
-  .suggested-events .event-column{width:19%}
-  .suggested-events .about-column{width:33%}
-  .suggested-events .shopping-column{width:17%}
-  .suggested-events .choose-column{width:31%}
+  .suggested-events .order-column{width:10%}
+  .suggested-events .event-column{width:18%}
+  .suggested-events .about-column{width:29%}
+  .suggested-events .shopping-column{width:15%}
+  .suggested-events .choose-column{width:28%}
   .suggested-events th,.suggested-events td{vertical-align:top;overflow-wrap:anywhere}
   .suggested-events td{line-height:1.6}
   .suggested-events .button{max-width:100%;white-space:normal;text-align:center;line-height:1.4}

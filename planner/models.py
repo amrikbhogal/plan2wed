@@ -194,6 +194,10 @@ class Venue(models.Model):
 
 
 class EventTemplate(models.Model):
+    order_reference = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1)],
+        help_text='Typical wedding sequence; optional customs vary by family. Leave blank if unspecified.',
+    )
     name = models.CharField(max_length=120, unique=True)
     description = models.TextField(blank=True)
     guidance = models.TextField(blank=True, help_text='Family-specific guidance; suggestions are optional')
@@ -201,7 +205,7 @@ class EventTemplate(models.Model):
     is_published = models.BooleanField(default=False)
 
     class Meta:
-        ordering = ['name']
+        ordering = [models.F('order_reference').asc(nulls_last=True), 'name']
         verbose_name = 'suggested event'
         verbose_name_plural = 'suggested events'
 

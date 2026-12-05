@@ -77,8 +77,8 @@ class SuggestedShoppingItemInline(admin.TabularInline):
 
 @admin.register(EventTemplate)
 class EventTemplateAdmin(admin.ModelAdmin):
-    list_display = ('name', 'is_published')
+    list_display = ('name', 'order_reference', 'is_published')
     list_filter = ('is_published',)
     search_fields = ('name', 'description')
-    list_editable = ('is_published',)
+    list_editable = ('order_reference', 'is_published')
     inlines = [SuggestedShoppingItemInline]
