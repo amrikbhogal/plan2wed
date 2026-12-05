@@ -289,3 +289,9 @@ planning preference. Email sends only after submitting the recipient form and
 uses the configured Django email backend. Install the updated requirements
 (including ReportLab) before deploying this feature. No database migration is
 required.
+
+### Help bot
+
+Signed-in members can open **Plan2Wed help** on account pages. Choose a topic or type a question about guests, RSVPs, seating, exports, wedding details, budgets, events, shopping, venues or account settings. The bot provides prepared guidance and links to the relevant pages. Unrecognised questions show the available topics.
+
+The help bot runs entirely in the browser, with no AI provider, API key, external requests or AI usage charges. It does not read wedding records or change plans. The conversation lasts for the current page only; **New chat** clears it. No additional configuration, dependency or database migration is needed.
