@@ -965,6 +965,21 @@ class VenueDirectoryTests(TestCase):
         self.assertEqual(Venue.objects.count(), 2)
         self.assertEqual(Venue.objects.get(budget__member=other).notes, '')
 
+    def test_saved_unassigned_venue_is_visible_in_plan_and_manage_venues(self):
+        from .models import Venue
+        self.client.post(self.url, {'venue_id': self.listing.pk})
+        venue = Venue.objects.get(budget__member=self.member)
+        response = self.client.get(reverse('member_portal'))
+        self.assertContains(response, 'Example Hall')
+        self.assertContains(response, 'Not assigned to an event')
+        self.assertContains(response, f"{reverse('venue_list')}?edit={venue.pk}#venue-form")
+        self.assertContains(self.client.get(reverse('venue_list')), 'Example Hall')
+        other_user = get_user_model().objects.create_user(username='venue-isolation')
+        Member.objects.create(user=other_user, first_name='C', last_name='D', email='isolation@example.com')
+        self.client.force_login(other_user)
+        self.assertNotContains(self.client.get(reverse('member_portal')), 'Example Hall')
+        self.assertEqual(self.client.get(reverse('venue_list'), {'edit': venue.pk}).status_code, 404)
+
     def test_draft_cannot_be_added_and_anonymous_cannot_browse(self):
         self.assertEqual(self.client.post(self.url, {'venue_id': self.draft.pk}).status_code, 404)
         self.assertEqual(self.client.post(self.url, {'venue_id': 'invalid'}).status_code, 404)
@@ -1063,6 +1078,24 @@ class InAppCatalogueAdminTests(TestCase):
         self.venues_url = reverse('admin_venues')
         self.shopping_url = reverse('admin_shopping')
         self.client.force_login(self.staff)
+
+    def test_administrator_sees_shared_drafts_and_members_saved_venues(self):
+        from .models import DirectoryVenue, Venue
+        DirectoryVenue.objects.create(name='Published Hall', location='London', is_published=True)
+        DirectoryVenue.objects.create(name='Unpublished Hall', location='York')
+        member = Member.objects.create(first_name='A', last_name='B', email='admin-venues@example.com')
+        Venue.objects.create(budget=WeddingBudget.objects.create(member=member), name='Private Hall')
+        response = self.client.get(self.venues_url)
+        for name in ('Published Hall', 'Unpublished Hall', 'Private Hall'):
+            self.assertContains(response, name)
+        response = self.client.get(self.venues_url, {'q': 'Private'})
+        self.assertContains(response, 'Private Hall')
+        self.assertNotContains(response, 'Published Hall')
+        response = self.client.get(reverse('venue_directory'))
+        self.assertContains(response, 'Published Hall')
+        self.assertNotContains(response, 'Add to my plan')
+        self.assertNotContains(response, 'Private Hall')
+        self.assertNotContains(response, 'Unpublished Hall')
 
     def test_staff_without_member_profile_can_create_and_edit_venue(self):
         from .models import DirectoryVenue

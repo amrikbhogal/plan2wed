@@ -112,6 +112,7 @@ def member_portal(request):
         "events": events,
         "table_planning_events": [event for event in events if event.requires_table_plan],
         "timeline_items": timeline_items,
+        "saved_venues": budget.venues.prefetch_related("events") if budget else [],
     })
 
 
@@ -476,8 +477,10 @@ def event_catalogue(request, template_id=None):
 @login_required
 def venue_directory(request):
     member = getattr(request.user, 'member_profile', None)
-    if member is None:
+    if member is None and not request.user.is_staff:
         return redirect('member_portal')
+    if request.method == 'POST' and member is None:
+        return redirect('admin_venues')
     if request.method == 'POST':
         listing = get_object_or_404(DirectoryVenue, pk=request.POST.get('venue_id') if request.POST.get('venue_id', '').isdigit() else None, is_published=True)
         budget, _ = WeddingBudget.objects.get_or_create(member=member)
@@ -512,8 +515,9 @@ def venue_directory(request):
     query_params.pop('external_search', None)
     query_params.pop('page', None)
     return render(request, 'planner/venue_directory.html', {
+        'can_save_venues': member is not None,
         'search_form': search_form, 'page_obj': page, 'query_params': query_params.urlencode(),
-        'saved_venue_ids': set(Venue.objects.filter(budget__member=member, directory_entry__isnull=False).values_list('directory_entry_id', flat=True)),
+        'saved_venue_ids': set(Venue.objects.filter(budget__member=member, directory_entry__isnull=False).values_list('directory_entry_id', flat=True)) if member else set(),
     })
 
 

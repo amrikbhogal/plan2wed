@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 
 from .forms import DirectoryVenueAdminForm, EventTemplateAdminForm, SuggestedShoppingItemAdminForm
-from .models import DirectoryVenue, EventTemplate
+from .models import DirectoryVenue, EventTemplate, Venue
 
 
 def record_id(value):
@@ -37,9 +37,11 @@ def venues(request):
                 return redirect(f"{reverse('admin_venues')}?edit={venue.pk}#venue-form")
     query = request.GET.get('q', '').strip()[:160]
     listings = DirectoryVenue.objects.all()
+    saved_venues = Venue.objects.select_related("budget__member", "directory_entry").all()
     if query:
+        saved_venues = saved_venues.filter(Q(name__icontains=query) | Q(address__icontains=query))
         listings = listings.filter(Q(name__icontains=query) | Q(location__icontains=query))
-    return render(request, 'planner/admin_venues.html', {'listings': listings, 'form': form, 'editing': editing, 'query': query, 'admin_section': 'venues'})
+    return render(request, 'planner/admin_venues.html', {'listings': listings, 'saved_venues': saved_venues, 'form': form, 'editing': editing, 'query': query, 'admin_section': 'venues'})
 
 
 @never_cache
