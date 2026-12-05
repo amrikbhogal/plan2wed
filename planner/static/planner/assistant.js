@@ -1,6 +1,9 @@
 (() => {
   const root = document.querySelector('.wedding-assistant');
-  if (!root) return;
+  if (!root || !globalThis.Plan2WedHelp) return;
+  const library = globalThis.Plan2WedHelp;
+  let currentTopic = null;
+  const followups = root.querySelector('.assistant-followups');
   const panel = root.querySelector('.assistant-panel');
   const launch = root.querySelector('.assistant-launch');
   const form = root.querySelector('form');
@@ -11,6 +14,7 @@
   const back = root.querySelector('.assistant-back');
   function showTopics(show) {
     topicList.hidden = !show;
+    if (show) { followups.hidden = true; currentTopic = null; }
     back.hidden = show;
   }
   back.addEventListener('click', () => {
@@ -43,11 +47,35 @@
   function welcome() {
     addMessage('assistant', 'Hello! I can help you use Plan2Wed. Choose a topic below, or ask about guests, seating, budgets, events, shopping or venues.');
   }
-  function answer(message, topic) {
+  function showFollowups(topic) {
+    currentTopic = topic;
+    followups.replaceChildren();
+    library.answers.filter(answer => answer.category === topic.dataset.topic).forEach(answer => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'status-select';
+      button.textContent = answer.title;
+      button.addEventListener('click', () => {
+        respond(answer.title, topic, answer);
+        question.focus();
+      });
+      followups.append(button);
+    });
+    followups.hidden = false;
+  }
+  function respond(message, topic, specific) {
     addMessage('user', message);
-    if (topic) addMessage('assistant', topic.dataset.answer, topic);
-    else addMessage('assistant', 'I couldn’t match that question to a help topic. Please choose one of the topics below. I can explain how to use the app, but cannot check your saved plans or answer general wedding questions.');
-    showTopics(!topic);
+    if (topic) {
+      const content = specific ? specific.text : topic.dataset.answer;
+      addMessage('assistant', content, topic);
+      showTopics(false);
+      currentTopic = topic;
+      if (specific) followups.hidden = true;
+      else showFollowups(topic);
+    } else {
+      addMessage('assistant', 'I couldn’t find a specific answer to that question. Choose a topic below to see the questions I can help with. I cannot check your saved wedding records.');
+      showTopics(true);
+    }
     status.textContent = '';
   }
   function close() {
@@ -68,19 +96,36 @@
     if (event.key === 'Escape' && !panel.hidden) close();
   });
   topics.forEach(topic => topic.addEventListener('click', () => {
-    answer(topic.textContent, topic);
+    respond(topic.textContent, topic);
     question.focus();
   }));
   form.addEventListener('submit', event => {
     event.preventDefault();
     const message = question.value.trim();
     if (!message) { status.textContent = 'Enter a question or choose a topic.'; return; }
-    const words = new Set(message.toLowerCase().match(/[a-z]+/g) || []);
-    const matches = topics.map(topic => ({
-      topic, score: topic.dataset.keywords.split(' ').filter(word => words.has(word))
-        .reduce((score, word) => score + (['export', 'pdf', 'print', 'printing', 'download', 'password', 'csv'].includes(word) ? 3 : 1), 0)
-    })).filter(match => match.score > 0).sort((a, b) => b.score - a.score);
-    answer(message, matches[0]?.topic);
+    const specific = library.match(message);
+    let topic = specific ? topics.find(topic => topic.dataset.topic === specific.category) : null;
+    let answer = specific;
+    if (!topic) {
+      // Only infer a category from its own vocabulary, never from generic verbs.
+      const words = new Set(message.toLowerCase().match(/[a-z]+/g) || []);
+      const vocabulary = {
+        guests: 'guest guests rsvp rsvps invite invitations contacts csv',
+        seating: 'seat seats seating seated unseated table tables',
+        exports: 'export exports pdf print printing download',
+        wedding: 'wedding bride groom couple reception',
+        budget: 'budget spending spent pending remaining money',
+        events: 'event events timeline ceremony ceremonies',
+        shopping: 'shopping item items purchased bought supplier suppliers',
+        venues: 'venue venues directory',
+        profile: 'profile password passwords login account member'
+      };
+      const matches = topics.filter(topic => vocabulary[topic.dataset.topic].split(' ').some(word => words.has(word)));
+      if (matches.length === 1) topic = matches[0];
+      else if (!matches.length && currentTopic) topic = currentTopic;
+      if (topic) answer = library.match(message, topic.dataset.topic);
+    }
+    respond(message, topic, answer);
     question.value = '';
     question.focus();
   });

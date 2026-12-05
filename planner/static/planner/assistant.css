@@ -3,3 +3,5 @@
 .assistant-message a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.assistant-prompts button:focus-visible,.assistant-form textarea:focus-visible,.assistant-close:focus-visible,.assistant-message a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
 .assistant-prompts[hidden],.assistant-back[hidden]{display:none}.assistant-back{align-self:flex-start;margin-top:10px}
+
+.assistant-followups{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.assistant-followups[hidden]{display:none}.assistant-followups button{text-align:left;font-size:12px}.assistant-followups button:focus-visible,.assistant-back:focus-visible{outline:2px solid var(--green);outline-offset:2px}

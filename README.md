@@ -292,6 +292,8 @@ required.
 
 ### Help bot
 
-Signed-in members can open **Plan2Wed help** on account pages. Choose a topic or type a question about guests, RSVPs, seating, exports, wedding details, budgets, events, shopping, venues or account settings. The bot provides prepared guidance and links to the relevant pages. Unrecognised questions show the available topics.
+Signed-in members can open **Plan2Wed help** on account pages. Choose a topic or type a question about guests, RSVPs, seating, exports, wedding details, budgets, events, shopping, venues or account settings. The bot provides prepared guidance and links to the relevant pages. Each topic offers follow-up questions with specific step-by-step answers. Typed questions match common wording for these answers; ambiguous or unrecognised questions show topic choices. Selecting an answer hides the choices to leave room for the details. Use **Back to topics** to browse again. The answer library is maintained in `planner/static/planner/help-answers.js`.
 
 The help bot runs entirely in the browser, with no AI provider, API key, external requests or AI usage charges. It does not read wedding records or change plans. The conversation lasts for the current page only; **New chat** clears it. No additional configuration, dependency or database migration is needed.
+
+Run help bot matching and interaction checks with `node --test planner/js_tests/help_bot.test.cjs`.
