@@ -7,6 +7,16 @@
   const question = root.querySelector('textarea');
   const log = root.querySelector('.assistant-log');
   const status = root.querySelector('.assistant-status');
+  const topicList = root.querySelector('.assistant-prompts');
+  const back = root.querySelector('.assistant-back');
+  function showTopics(show) {
+    topicList.hidden = !show;
+    back.hidden = show;
+  }
+  back.addEventListener('click', () => {
+    showTopics(true);
+    topicList.querySelector('button').focus();
+  });
   const topics = [...root.querySelectorAll('.assistant-prompts button')];
   function addMessage(role, content, topic) {
     const message = document.createElement('div');
@@ -37,6 +47,7 @@
     addMessage('user', message);
     if (topic) addMessage('assistant', topic.dataset.answer, topic);
     else addMessage('assistant', 'I couldn’t match that question to a help topic. Please choose one of the topics below. I can explain how to use the app, but cannot check your saved plans or answer general wedding questions.');
+    showTopics(!topic);
     status.textContent = '';
   }
   function close() {
@@ -75,6 +86,7 @@
   });
   root.querySelector('.assistant-clear').addEventListener('click', () => {
     log.replaceChildren();
+    showTopics(true);
     welcome();
     question.value = '';
     status.textContent = 'New chat started.';
