@@ -24,3 +24,5 @@ input[type="file"]::file-selector-button{margin-right:12px}
 input[type="file"]:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){:is(.button,.status-select,.nav .nav-cta),input[type="file"]::file-selector-button{transition:none}}
 .dialog-close:focus-visible{outline:2px solid var(--green);outline-offset:3px;box-shadow:0 0 0 5px #416b5814}
+
+.button.icon-action,.status-select.icon-action{width:44px;height:44px;min-height:44px;padding:0;flex:none}

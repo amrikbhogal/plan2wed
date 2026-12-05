@@ -5,7 +5,7 @@
 <main class="page dashboard">
 <div class="heading-row"><div><a class="muted" href="{% url 'member_portal' %}#events">← Back to your wedding plan</a><div class="eyebrow" style="margin-top:20px">Wedding plan</div><h1>Manage shopping lists</h1><p class="muted">Add items manually, import a shopping list, or open an event’s items and receipts.</p></div></div>
 {% if events %}
-<section class="table-card"><table><thead><tr><th>Event</th><th>Items</th><th>Shopping lists</th></tr></thead><tbody>{% for wedding_event in events %}<tr><td>{{ wedding_event.name }}</td><td>{{ wedding_event.shopping_items.count }}</td><td><a class="status-select" href="{% url 'event_shopping_list' wedding_event.pk %}">Manage items & receipts</a></td></tr>{% endfor %}</tbody></table></section>
+<section class="table-card"><table><thead><tr><th>Event</th><th>Items</th><th>Shopping lists</th></tr></thead><tbody>{% for wedding_event in events %}<tr><td>{{ wedding_event.name }}</td><td>{{ wedding_event.shopping_items.count }}</td><td><a class="status-select icon-action" href="{% url 'event_shopping_list' wedding_event.pk %}" aria-label="Manage items and receipts" title="Manage items and receipts"><svg class="button-icon" aria-hidden="true" focusable="false"><use href="#icon-bag"></use></svg></a></td></tr>{% endfor %}</tbody></table></section>
   <section id="manual-item" class="card form-card"><h2>Add an item manually</h2>
     <p class="muted">Choose an event and shopping list. Cost is optional; new items start as To buy.</p>
     <form method="post">{% csrf_token %}<input type="hidden" name="action" value="add_manual_item">{{ manual_form.non_field_errors }}
