@@ -1,0 +1,48 @@
+<dialog id="delete-confirmation" class="delete-confirmation" aria-labelledby="delete-confirmation-title" aria-describedby="delete-confirmation-message">
+  <h2 id="delete-confirmation-title">Are you sure?</h2>
+  <p id="delete-confirmation-message"></p>
+  <div class="form-actions">
+    <button type="button" class="status-select" id="delete-confirmation-no" autofocus>No</button>
+    <button type="button" class="status-select button-danger" id="delete-confirmation-yes">Yes</button>
+  </div>
+</dialog>
+<style>.delete-confirmation{width:min(440px,calc(100% - 32px));padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)}.delete-confirmation h2{margin:0 0 12px}.delete-confirmation p{overflow-wrap:anywhere;line-height:1.6}.delete-confirmation::backdrop{background:#18231dcc;backdrop-filter:blur(2px)}</style>
+<script>
+(function () {
+  const dialog = document.getElementById('delete-confirmation');
+  const message = document.getElementById('delete-confirmation-message');
+  const yes = document.getElementById('delete-confirmation-yes');
+  const no = document.getElementById('delete-confirmation-no');
+  let pending = null;
+  let approvedForm = null;
+  document.addEventListener('submit', function (event) {
+    const form = event.target;
+    if (!form.matches('form[data-confirm-delete]')) return;
+    if (form === approvedForm) {
+      approvedForm = null;
+      return;
+    }
+    event.preventDefault();
+    if (dialog.open) return;
+    const trigger = event.submitter || form.querySelector('button[type="submit"]');
+    pending = {form: form, trigger: trigger};
+    message.textContent = form.dataset.confirmDelete || 'Are you sure you want to delete this?';
+    dialog.showModal();
+    no.focus();
+  });
+  no.addEventListener('click', function () { dialog.close(); });
+  yes.addEventListener('click', function () {
+    const confirmed = pending;
+    if (!confirmed) return;
+    dialog.close();
+    approvedForm = confirmed.form;
+    confirmed.form.requestSubmit(confirmed.trigger);
+    approvedForm = null;
+  });
+  dialog.addEventListener('close', function () {
+    const previous = pending;
+    pending = null;
+    if (previous && previous.trigger) previous.trigger.focus();
+  });
+}());
+</script>
