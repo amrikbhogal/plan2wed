@@ -439,7 +439,7 @@ def event_catalogue(request, template_id=None):
         return render(request, 'planner/event_catalogue.html', {'templates': templates, 'query': query})
     template = get_object_or_404(EventTemplate.objects.prefetch_related('shopping_suggestions'), pk=template_id, is_published=True)
     if template.name.strip().lower() in managed_names:
-        messages.info(request, 'This event is managed through your wedding details. Use your Wedding Day or Reception event to manage guests and shopping.')
+        messages.info(request, 'This event is managed through your wedding details. Wedding Day is your Anand Karaj; use that event or your Reception event to manage guests and shopping.')
         return redirect('event_catalogue')
     initial = {'items': list(template.shopping_suggestions.values_list('pk', flat=True))}
     if request.GET.get('event', '').isdigit():

@@ -99,10 +99,15 @@ class WeddingBudget(models.Model):
                     self.events.filter(pk=event.pk).update(event_date=self.wedding_date)
                 elif self.wedding_date:
                     event = events_named(self.events, 'Wedding Day').order_by('pk').first()
+                    if event is None:
+                        event = events_named(self.events, 'Anand Karaj').order_by('pk').first()
+                    if event is None:
+                        event = events_named(self.events, 'Wedding Day (Anand Karaj)').order_by('pk').first()
                     if event:
                         self.events.filter(pk=event.pk).update(event_date=self.wedding_date, is_wedding_day=True)
                     else:
-                        self.events.create(name="Wedding Day", event_date=self.wedding_date, is_wedding_day=True)
+                        self.events.create(name="Wedding Day (Anand Karaj)", event_date=self.wedding_date, is_wedding_day=True,
+                                           description=suggested_description('Anand Karaj'))
             fields = kwargs.get("update_fields")
             if fields is None or {"wedding_date", "has_separate_meal", "meal_date"}.intersection(fields):
                 if self.has_separate_meal:

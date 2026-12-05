@@ -108,7 +108,7 @@ class WeddingBudgetForm(forms.ModelForm):
         choices=[("False", "No / not decided yet"), ("True", "Yes, at a separate venue")],
         coerce=lambda value: value == "True",
         widget=forms.Select(),
-        help_text="Choose Yes to add a Reception event. Set the Gurdwara on your Wedding Day event and the banquet hall on the meal event using Edit. Each has its own guests and shopping list. Choosing No later keeps any existing event and its details; you can delete it from Wedding events.",
+        help_text="Choose Yes to add a Reception event. Your Wedding Day event is your Anand Karaj. Set the Gurdwara on this event and the banquet hall on the meal event using Edit. Each has its own guests and shopping list. Choosing No later keeps any existing event and its details; you can delete it from Wedding events.",
     )
 
     class Meta:
