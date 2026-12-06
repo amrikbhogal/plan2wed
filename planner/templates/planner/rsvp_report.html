@@ -1,0 +1,32 @@
+{% extends 'planner/base.html' %}
+{% block title %}RSVP report · Plan2Wed{% endblock %}
+{% block content %}
+<main class="page dashboard rsvp-report">
+  <div class="heading-row"><div><a class="muted" href="{% url 'guest_list' %}">← Guest list</a><div class="eyebrow" style="margin-top:20px">Wedding guests</div><h1>RSVP report</h1><p class="muted">See who has accepted, who is still to reply and who has declined.</p></div><button class="button rsvp-print" type="button" onclick="window.print()">Print / Save as PDF</button></div>
+  <form method="get" class="card rsvp-filters">
+    <div class="field"><label for="report-event">Event</label><select name="event" id="report-event"><option value="">All events / entire guest list</option>{% for event in events %}<option value="{{ event.pk }}"{% if selected_event.pk == event.pk %} selected{% endif %}>{{ event.name }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="report-status">Show guests</label><select name="status" id="report-status"><option value="attending"{% if status_filter == 'attending' %} selected{% endif %}>Accepted / attending</option><option value="invited"{% if status_filter == 'invited' %} selected{% endif %}>Awaiting reply</option><option value="declined"{% if status_filter == 'declined' %} selected{% endif %}>Declined</option><option value=""{% if status_filter == '' %} selected{% endif %}>All guests</option></select></div>
+    <button class="button" type="submit">Update report</button>
+  </form>
+  <p class="muted">{% if selected_event %}Event: <strong>{{ selected_event.name }}</strong>.{% else %}Entire guest list: each person is counted once, including guests not yet assigned to an event.{% endif %} Accepted means the guest’s saved RSVP is <strong>Attending</strong>. RSVP status is shared across their invited events.</p>
+  <div class="stats rsvp-totals">
+    <div class="stat"><div class="stat-label">Total guests</div><div class="stat-value">{{ summary.total }}</div></div>
+    <div class="stat"><div class="stat-label">Accepted / attending</div><div class="stat-value">{{ summary.accepted }}</div></div>
+    <div class="stat"><div class="stat-label">Awaiting reply</div><div class="stat-value">{{ summary.awaiting }}</div></div>
+    <div class="stat"><div class="stat-label">Declined</div><div class="stat-value">{{ summary.declined }}</div></div>
+  </div>
+  <p><strong>{{ summary.accepted_percent }}% of guests have accepted.</strong> <span class="muted">Summary counts include every RSVP status, regardless of the guest list filter below.</span></p>
+  <section aria-labelledby="event-rsvp-heading"><h2 id="event-rsvp-heading">{% if selected_event %}Event summary{% else %}By event{% endif %}</h2>
+    <div class="table-card"><table><thead><tr><th scope="col">Event</th><th scope="col">Invited guests</th><th scope="col">Accepted</th><th scope="col">Awaiting reply</th><th scope="col">Declined</th></tr></thead><tbody>{% for event in event_rows %}<tr><td><a class="email" href="{% url 'rsvp_report' %}?event={{ event.pk }}&amp;status=attending">{{ event.name }}</a></td><td>{{ event.invited_count }}</td><td><strong>{{ event.accepted_count }}</strong></td><td>{{ event.awaiting_count }}</td><td>{{ event.declined_count }}</td></tr>{% empty %}<tr><td colspan="5">No events yet. Guests can still be counted in your overall report.</td></tr>{% endfor %}</tbody></table></div>
+    {% if not selected_event %}<p class="muted">A guest invited to multiple events appears in each event’s count. Event totals should not be added together to calculate unique guests.</p>{% endif %}
+  </section>
+  <section aria-labelledby="rsvp-guests-heading"><h2 id="rsvp-guests-heading">{{ status_label }}{% if selected_event %} · {{ selected_event.name }}{% endif %}</h2>
+    <div class="table-card"><table><thead><tr><th scope="col">Guest</th><th scope="col">RSVP</th><th scope="col">Invited events</th></tr></thead><tbody>{% for guest in guests %}<tr><td><strong>{{ guest }}</strong></td><td>{% if guest.rsvp_status == 'attending' %}Accepted / attending{% elif guest.rsvp_status == 'invited' %}Awaiting reply{% else %}Declined{% endif %}</td><td>{% for event in guest.events.all %}{{ event.name }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned{% endfor %}</td></tr>{% empty %}<tr><td colspan="3">No guests match this selection.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+</main>
+<style>
+.rsvp-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:18px;padding:22px}.rsvp-filters .field{margin:0;flex:1 1 240px}.rsvp-filters .button{min-height:44px}.rsvp-totals{grid-template-columns:repeat(4,minmax(0,1fr))}.rsvp-report section{margin-top:30px}.rsvp-report td{overflow-wrap:anywhere}
+@media(max-width:760px){.rsvp-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.rsvp-filters .field{flex-basis:100%}}
+@media print{@page{margin:12mm}.topbar,.rsvp-filters,.rsvp-print,.wedding-assistant,#page-scroll-cue,.rsvp-report .heading-row a{display:none!important}body{background:#fff;color:#000}.rsvp-report{max-width:none;padding:0}.rsvp-report h1{font-size:28px}.rsvp-report h2{break-after:avoid}.rsvp-report .table-card{overflow:visible;box-shadow:none}.rsvp-report table{min-width:0;width:100%;table-layout:fixed}.rsvp-report th,.rsvp-report td{font-size:11px;padding:8px;overflow-wrap:anywhere}.rsvp-report tr{break-inside:avoid}.rsvp-report thead{display:table-header-group}.rsvp-report .muted{color:#444}.rsvp-totals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+{% endblock %}

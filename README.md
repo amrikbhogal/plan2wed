@@ -301,3 +301,7 @@ Run help bot matching and interaction checks with `node --test planner/js_tests/
 ### Sikh wedding homepage artwork
 
 `planner/static/planner/sikh_wedding_illustration.png` was created for Plan2Wed with the built-in image-generation tool. Prompt: an original antique-gold line illustration of a Sikh bride and groom outside a fictional Gurdwara, with family groups, covered heads, floral accents and a transparent background. It replaces the procession and is displayed without cropping on phones. No third-party stock image was used or stock licence purchased. Generated-output use is subject to [OpenAI’s terms](https://openai.com/policies/terms-of-use/); this is not a claim that the image is public domain or exclusive.
+
+### RSVP report
+
+Open **RSVP report** from My account or Guest list. The report counts accepted (Attending), awaiting reply (Invited) and declined guests, with an event breakdown and a guest list filtered by event and status. The initial list shows accepted guests. Summary counts cover all statuses in the selected event or entire guest list; overall totals count each person once, including guests without an event. Guests invited to multiple events appear in each event's counts, so event rows must not be summed for a unique total. RSVP status is currently shared across a guest's invited events. Use **Print / Save as PDF** to print the selected report. No migration or external service is required.
