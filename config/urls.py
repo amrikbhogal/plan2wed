@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
 from planner import views as planner_views
+from planner.guest_rsvp import guest_invitation, guest_invitation_qr, guest_rsvp
 from planner.rsvp_report import rsvp_report
 from planner import catalogue_admin_views
 from planner.table_plan_exports import table_plan_export
@@ -42,6 +43,9 @@ urlpatterns = [
     path('my-account/', planner_views.member_portal, name='member_portal'),
     path('my-account/profile/', planner_views.member_profile, name='member_profile'),
     path('my-account/spending-statement/', planner_views.spending_statement, name='spending_statement'),
+    path('rsvp/<uuid:token>/', guest_rsvp, name='guest_rsvp'),
+    path('my-account/guests/<int:guest_id>/invitation/', guest_invitation, name='guest_invitation'),
+    path('my-account/guests/<int:guest_id>/invitation/qr.svg', guest_invitation_qr, name='guest_invitation_qr'),
     path('my-account/guests/rsvp-report/', rsvp_report, name='rsvp_report'),
     path('my-account/guests/', planner_views.guest_list, name='guest_list'),
     path('my-account/shopping/', planner_views.shopping_management, name='shopping_management'),

@@ -1,0 +1,36 @@
+{% extends 'planner/base.html' %}
+{% block title %}Guest RSVP invitation · Plan2Wed{% endblock %}
+{% block content %}
+<main class="page dashboard">
+  <a class="muted" href="{% url 'guest_list' %}">← Guest list</a>
+  <div class="eyebrow" style="margin-top:24px">Printed card, online reply</div><h1>RSVP invitation</h1>
+  <p class="muted">Create a private RSVP link for <strong>{{ guest }}</strong>. No guest account is needed.</p>
+  <section class="card invitation-share">
+    <div><h2>One reply for all invited events</h2><ul>{% for event in events %}<li>{{ event.name }}{% if event.event_date %} · {{ event.event_date|date:'j F Y' }}{% endif %}</li>{% empty %}<li>Invite this guest to an event through their guest details first.</li>{% endfor %}</ul>
+    <p>Current response: <strong>{{ guest.get_rsvp_status_display }}</strong>{% if guest.rsvp_responded_at %}<br><span class="muted">Last online reply: {{ guest.rsvp_responded_at|date:'j F Y, H:i' }} UTC</span>{% endif %}</p>
+    {% if invitation_url %}
+      <label for="invitation-link">Private RSVP link</label><input id="invitation-link" class="invitation-link" readonly value="{{ invitation_url }}" onclick="this.select()">
+      <p class="muted">Copy this link for the guest, or download the QR code to print on their card. Anyone with this link can view this invitation and change this guest’s reply, so share it only with them.</p>
+      <div class="form-actions"><button class="button" type="button" id="copy-rsvp-link">Copy link</button><a class="status-select" href="{% url 'guest_rsvp' guest.rsvp_token %}" target="_blank" rel="noopener noreferrer">Preview RSVP page</a><a class="status-select" href="{% url 'guest_invitation_qr' guest.pk %}?download=1">Download QR code</a></div>
+      <div class="form-actions"><form method="post" data-confirm-delete="Replace the RSVP link? Any previously printed QR code or shared link for this guest will stop working.">{% csrf_token %}<input type="hidden" name="action" value="replace"><button class="status-select" type="submit">Replace link</button></form><form method="post" data-confirm-delete="Disable online RSVPs for this guest? Their saved response will remain, but their link and printed QR code will stop working.">{% csrf_token %}<input type="hidden" name="action" value="revoke"><button class="status-select button-danger" type="submit">Disable link</button></form></div>
+    {% else %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="create"><button class="button" type="submit">Create private RSVP link</button></form>{% endif %}
+    <p id="copy-link-status" class="muted" role="status"></p>
+    <p class="muted">The reply applies to all events currently assigned to this guest. If you add events later, their saved RSVP status also applies to those events. Each guest has their own link; household replies are not combined.</p>
+    </div>{% if invitation_url %}<div class="invitation-qr"><img src="{% url 'guest_invitation_qr' guest.pk %}" width="300" height="300" alt="Private RSVP QR code for {{ guest }}"><p class="muted">Scan to RSVP for all invited events.</p></div>{% endif %}
+  </section>
+</main>
+<style>.invitation-share{display:flex;align-items:flex-start;gap:32px}.invitation-share>div:first-child{min-width:0;flex:1}.invitation-share label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.invitation-link{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font:16px 'DM Sans',sans-serif}.invitation-qr{flex:0 0 240px;text-align:center}.invitation-qr img{display:block;width:100%;height:auto}.invitation-share .muted{font-size:14px}.invitation-share li{line-height:1.7}@media(max-width:760px){.invitation-share{flex-direction:column}.invitation-qr{flex:auto;width:min(100%,260px);align-self:center}}</style>
+<script>
+(() => {
+  const copy = document.getElementById('copy-rsvp-link');
+  if (!copy) return;
+  copy.addEventListener('click', async () => {
+    const input = document.getElementById('invitation-link');
+    const status = document.getElementById('copy-link-status');
+    input.select();
+    try { await navigator.clipboard.writeText(input.value); status.textContent = 'Private RSVP link copied.'; }
+    catch { status.textContent = 'The link is selected. Please copy it using your device’s copy command.'; }
+  });
+})();
+</script>
+{% endblock %}

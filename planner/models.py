@@ -365,6 +365,8 @@ class WeddingGuest(models.Model):
     email = models.EmailField(blank=True)
     phone = models.CharField(max_length=40, blank=True)
     rsvp_status = models.CharField(max_length=10, choices=RSVPStatus.choices, default=RSVPStatus.INVITED)
+    rsvp_token = models.UUIDField(null=True, blank=True, unique=True, editable=False)
+    rsvp_responded_at = models.DateTimeField(null=True, blank=True, editable=False)
     notes = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><title>Your wedding RSVP · Plan2Wed</title><link rel="stylesheet" href="{% static 'planner/guest-rsvp.css' %}?v=1"></head>
+<body><main class="rsvp-wrap"><img class="rsvp-brand" src="{% static 'planner/plan2wed_logo_lotus_woven_leaves_v2.png' %}" width="180" height="60" alt="Plan2Wed">
+{% if available %}
+  <section class="rsvp-card" aria-labelledby="rsvp-title"><p class="eyebrow">You’re invited</p><h1 id="rsvp-title">{{ couple_name }}</h1><p>Hello <strong>{{ guest }}</strong>, please let us know whether you can join us.</p>
+  {% if saved %}<p class="success" role="status">Thank you. Your reply has been saved for all your invited events.</p>{% endif %}
+  <h2>Your invited events</h2><ul class="event-list">{% for event in events %}<li><strong>{{ event.name }}</strong>{% if event.date %}<span>{{ event.date|date:'l, j F Y' }}</span>{% endif %}{% if event.venue %}<span>{{ event.venue }}</span>{% endif %}</li>{% endfor %}</ul>
+  <p>One reply covers <strong>all the events above</strong>.{% if guest.rsvp_status == 'attending' %} You have accepted all invitations.{% elif guest.rsvp_status == 'declined' %} You have declined all invitations.{% else %} We are awaiting your reply.{% endif %}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">{% csrf_token %}<div class="rsvp-actions"><button class="accept" name="response" value="attending" type="submit">Accept all</button><button class="decline" name="response" value="declined" type="submit">Decline all</button></div></form>
+  <p class="fineprint">You can return using this same private link to update your reply. For a different reply for individual events, please contact your hosts directly.</p></section>
+{% else %}<section class="rsvp-card"><h1>Invitation unavailable</h1><p>This RSVP link is invalid, has been disabled, or no longer has any invited events. Please contact your hosts for a current invitation.</p></section>{% endif %}
+<p class="footer-note">Your private invitation · No account needed</p></main></body></html>
