@@ -1,24 +1,20 @@
 {% extends 'planner/base.html' %}
 {% load static %}
 {% block title %}Plan2Wed — Your traditions. Your people. Your day.{% endblock %}
-{% block home_nav %}{% if not user.is_authenticated %}<button class="button nav-register" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg><span>Register membership</span></button>{% endif %}{% endblock %}
+{% block home_nav %}{% if not user.is_authenticated %}<button class="button nav-register" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog" aria-label="Register membership"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg><span class="nav-label-full">Register membership</span><span class="nav-label-short" aria-hidden="true">Join now</span></button>{% endif %}{% endblock %}
 {% block body_class %}heritage-home{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=1">
 <main class="wedding-home">
   <svg class="home-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="home-lotus" viewBox="0 0 64 44"><path d="M32 38C17 32 12 20 17 12c8 1 13 8 15 16 2-8 7-15 15-16 5 8 0 20-15 26ZM32 28C22 19 24 9 32 3c8 6 10 16 0 25ZM22 35C10 37 3 30 3 22c8-2 14 3 19 13Zm20 0c12 2 19-5 19-13-8-2-14 3-19 13ZM12 41h40"/></symbol>
   </svg>
   <section class="home-hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <div class="home-kicker"><span></span> Rooted in tradition. Made for you.</div>
+      <div class="home-kicker"><span></span> Rooted in tradition. Designed for today.</div>
       <h1 id="home-title">All the moments.<br>All your people.<br><em>One beautiful day.</em></h1>
       <p class="hero-intro">A little less to organise.<br>A little more to look forward to.</p>
-      <ul class="hero-description">
-        <li>Bring every part of your celebration together in one thoughtful space.</li>
-        <li>From guests and venues to budgets, plans and all the little details in between, keep everything beautifully organised and easy to manage.</li>
-        <li>Created for couples, families and everyone helping make the day happen.</li>
-        <li>Because the best moments aren't spent organising. They're spent making memories.</li>
-      </ul>
+
       <div class="hero-actions">
         <button class="button home-primary hero-membership" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg>Create your membership <span aria-hidden="true">↗</span></button>
         <a class="home-text-link" href="#the-planner">Discover the planner <span aria-hidden="true">↓</span></a>
@@ -26,6 +22,7 @@
       <div class="hero-footnote"><svg aria-hidden="true"><use href="#home-lotus"></use></svg><span>Your traditions. Your pace. Your day.</span></div>
     </div>
     <div class="hero-art" aria-label="Plan2Wed, a beautiful beginning">
+      <div class="art-label"><span class="art-label-dot" aria-hidden="true"></span>Your wedding, all together<span aria-hidden="true">✧</span></div>
       <div class="invitation">
         <img class="invitation-flowers" src="{% static 'planner/indian_wedding_flowers.png' %}" alt="" aria-hidden="true" width="1312" height="1199">
         <div class="invitation-topline">A beautiful beginning</div>
@@ -34,13 +31,9 @@
         <p class="invitation-heading">Many celebrations.<br>One love story.</p>
         <p class="invitation-caption">Thoughtfully planned, together.</p>
       </div>
-      <div class="art-caption"><span></span> For everything that brings you together <span></span></div>
+      <div class="art-tools"><span><svg aria-hidden="true"><use href="#icon-people"></use></svg>Guests &amp; RSVPs</span><span><svg aria-hidden="true"><use href="#icon-calendar"></use></svg>Events &amp; venues</span><span><svg aria-hidden="true"><use href="#icon-bag"></use></svg>Shopping &amp; budget</span></div>
     </div>
   </section>
-  <div class="procession-divider" aria-hidden="true">
-    <div class="procession-art"><img src="{% static 'planner/sikh_wedding_illustration.png' %}" alt="" width="2172" height="724"></div>
-    <div class="procession-caption"><span></span>Every tradition. Every celebration. Together.<span></span></div>
-  </div>
   <section id="the-planner" class="planner-section" aria-labelledby="planner-heading">
     <div class="section-heading"><div><div class="home-kicker">A place for every detail</div><h2 id="planner-heading">More joy.<br><em>Less juggling.</em></h2></div><p>From the first idea to the final seating plan, keep the practical things in order so you can be present for the meaningful ones.</p></div>
     <div class="planner-features">
@@ -49,10 +42,24 @@
       <article class="planner-feature"><div class="feature-top"><svg class="button-icon" aria-hidden="true"><use href="#icon-bag"></use></svg><span>03</span></div><h3>The thoughtful details</h3><p>Keep shopping lists for each event and see what you’ve spent, what’s pending and what’s left to plan.</p><span class="feature-detail">Shopping &amp; budget</span></article>
     </div>
   </section>
+  <section class="traditions-section" aria-labelledby="traditions-heading">
+    <div class="traditions-copy"><div class="home-kicker">Your traditions. Your pace.</div><h2 id="traditions-heading">Made for your people.<br><em>And your kind of day.</em></h2>
+      <ul class="hero-description">
+        <li>Bring every part of your celebration together in one thoughtful space.</li>
+        <li>From guests and venues to budgets, plans and all the little details in between, keep everything beautifully organised and easy to manage.</li>
+        <li>Created for couples, families and everyone helping make the day happen.</li>
+        <li>Because the best moments aren't spent organising. They're spent making memories.</li>
+      </ul>
+    </div><div class="traditions-art">  <div class="procession-divider" aria-hidden="true">
+    <div class="procession-art"><img src="{% static 'planner/sikh_wedding_illustration.png' %}" alt="" width="2172" height="724"></div>
+    <div class="procession-caption"><span></span>Every tradition. Every celebration. Together.<span></span></div>
+  </div>
+</div>
+  </section>
   <footer class="home-footer">
     <section class="home-beginning" aria-labelledby="beginning-heading">
       <svg class="beginning-lotus" aria-hidden="true"><use href="#home-lotus"></use></svg>
-      <div><div class="home-kicker">Our recommendation for your next chapter</div><h2 id="beginning-heading">Begin with a little togetherness.</h2><p>Your people, your plans, your traditions.<br>Create a membership and bring it all together.</p></div>
+      <div><div class="home-kicker">Your next chapter starts here</div><h2 id="beginning-heading">Begin with a little togetherness.</h2><p>Your people, your plans, your traditions.<br>Create a membership and bring it all together.</p></div>
       <button class="button home-primary" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog">Create your membership <span aria-hidden="true">↗</span></button>
     </section>
     <div class="footer-columns">
@@ -122,101 +129,9 @@
   </dialog>
 
 </main>
-<style>
-.heritage-home{--cream:#fcf7ee;--ink:#44252a;--muted:#7b6b65;--line:#e9dbcb;--green:#891e2d;--green-dark:#651522;--gold:#b48a46;background:var(--cream)}
-.heritage-home .topbar{height:96px;background:#fcf7eef5;border-color:#b48a4626;padding-inline:max(6vw,24px);box-shadow:none}
-.heritage-home .brand{margin-left:0}.heritage-home .brand img{width:150px;height:50px}
-.heritage-home .nav{gap:32px;color:#71414a}.heritage-home .nav .nav-cta{background:transparent;border-color:#c6a979;color:#891e2d;padding:10px 24px}.heritage-home .nav .nav-cta:hover{background:#891e2d;border-color:#891e2d;color:#fff8e9}
-.heritage-home .nav .nav-register{background:#f0dfda;border:0;gap:8px;color:#791e2c;padding:11px 22px;font-size:13px;white-space:nowrap;box-shadow:none}.heritage-home .nav .nav-register:hover{background:#e8cec7;border-color:#cfaaa0;color:#791e2c;box-shadow:none}
-.heritage-home .home-primary.hero-membership{min-height:58px;padding:16px 26px;font-size:16px;font-weight:600;gap:14px;box-shadow:none}.hero-membership .button-icon{width:19px;height:19px}.hero-membership>span{margin-left:10px}
-.wedding-home{max-width:1240px;margin:0 auto;padding:0 36px}.home-symbols{position:absolute;width:0;height:0;overflow:hidden}
-.home-hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:72px;padding:84px 0 24px}
-.home-kicker{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#906c36;line-height:1.7;display:flex;align-items:center;gap:12px}.home-kicker>span{width:26px;height:1px;background:var(--gold)}
-.hero-copy h1{font-size:clamp(40px,4.5vw,64px);line-height:1.13;letter-spacing:-1.7px;color:#791e2c;margin:22px 0 24px;font-weight:500}.hero-copy h1 em,.section-heading h2 em{font-weight:500;color:#a77a36}
-.hero-intro{font-size:18px;line-height:1.75;color:#5d3c3f;margin:0 0 20px}.hero-description{max-width:430px;font-size:14px;line-height:1.55;color:var(--muted);margin:0;padding-left:20px}.hero-description li+li{margin-top:8px}
-.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px}.heritage-home .home-primary{min-height:48px;border-radius:5px;background:#f0dfda;border:1px solid #dec1b8;color:#791e2c;font-size:13px;padding:13px 22px;box-shadow:none;gap:20px}.heritage-home .home-primary:hover{background:#e8cec7;border-color:#cfaaa0;color:#791e2c}.home-primary>span{font-size:19px;line-height:1}
-.home-text-link{font-size:12px;font-weight:600;color:#791e2c;display:inline-flex;gap:12px;align-items:center;text-underline-offset:5px}.home-text-link:hover{text-decoration:underline}.home-text-link:focus-visible{outline:2px solid #891e2d;outline-offset:5px}
-.hero-footnote{display:flex;align-items:center;gap:14px;margin-top:36px;color:#998266;font-size:11px;letter-spacing:.3px}.hero-footnote svg{width:28px;height:23px;fill:none;stroke:#b48a46;stroke-width:1.2}
-.hero-art{min-width:0;padding:24px 16px;position:relative;isolation:isolate;container-type:inline-size}
-.invitation{position:relative;isolation:isolate;width:100%;height:100cqw;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:11%;color:#791e2c;background:transparent;border:1px solid rgba(158,139,95,.22)}
-.invitation:before{content:"";position:absolute;inset:26px;border:1px solid rgba(158,139,95,.1);border-radius:50%;pointer-events:none}
-.invitation:after{content:"";position:absolute;top:14%;right:14%;width:10px;height:10px;border-radius:50%;background:#a58d58;box-shadow:0 0 0 8px var(--cream);pointer-events:none}
-.invitation-flowers{position:absolute;left:-14%;bottom:0;width:64%;height:auto;transform:rotate(12deg);transform-origin:50% 60%;pointer-events:none}
-.invitation-topline{line-height:1.4;white-space:nowrap;text-transform:uppercase;font-size:9px;letter-spacing:2px;color:#906c36;margin-bottom:12px}.invitation-logo{width:84%;height:auto;display:block;filter:drop-shadow(0 8px 18px #9a743b20)}
-.invitation-divider{line-height:1;display:flex;align-items:center;gap:10px;width:40%;margin:10px 0 6px;color:#b48a46;font-size:18px}.invitation-divider>span:first-child,.invitation-divider>span:last-child{flex:1;height:1px;background:#b48a4670}.invitation-heading{font:500 26px/1.2 'Playfair Display',serif;text-align:center;margin:6px 0 10px;color:#791e2c;letter-spacing:-.3px}.invitation-caption{line-height:1.4;font-size:10px;color:#7b6b65;letter-spacing:1px;margin:0;text-align:center}.art-caption{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:32px;color:#9a7c56;font:italic 12px 'Playfair Display',serif;text-align:center}.art-caption>span{height:1px;width:22px;background:#d9bf93;flex:none}
 
-.planner-section{border-top:1px solid var(--line);padding:80px 0 88px;scroll-margin-top:120px}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:48px}.section-heading h2{font-size:42px;line-height:1.15;margin:12px 0 0;color:#791e2c}.section-heading>p{max-width:365px;font-size:14px;color:var(--muted);line-height:1.95;margin:0 0 3px}.planner-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.planner-feature{display:flex;flex-direction:column;min-width:0;border:0;border-right:1px solid var(--line);padding:4px 32px 0 0;background:transparent;border-radius:0}.planner-feature:last-child{border-right:0;padding-right:0}.feature-top{display:flex;align-items:center;justify-content:space-between;color:#b48a46}.feature-top svg{width:23px;height:23px;color:#891e2d}.feature-top>span{font:italic 16px 'Playfair Display',serif;color:#b8a58a}.planner-feature h3{font:500 25px 'Playfair Display',serif;letter-spacing:-.4px;color:#791e2c;margin:28px 0 16px}.planner-feature p{font-size:13px;line-height:1.95;color:var(--muted);margin:0 0 28px}.feature-detail{display:block;margin-top:auto;padding-top:18px;border-top:1px solid #b48a4626;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#976d36;font-weight:600}
-.home-beginning{position:relative;background:linear-gradient(90deg,#f5eddf66,#f5eddfaa,#f5eddf66);border:0;border-block:1px solid #b48a4640;border-radius:0;padding:44px 32px;display:flex;align-items:center;gap:32px}.beginning-lotus{width:66px;height:52px;fill:none;stroke:#ad8141;stroke-width:.9;flex:none}.home-beginning h2{font-size:31px;color:#791e2c;margin:12px 0 16px;line-height:1.25}.home-beginning p{font-size:13px;line-height:1.8;color:#7b6b65;margin:0}.home-beginning .home-primary{margin-left:auto;flex:none}
-/* Original Sikh wedding artwork bridges the invitation and planning features. */
-.procession-divider{position:relative;margin:0;padding:0 0 24px;pointer-events:none;user-select:none}
-.procession-art{position:relative;width:100%;aspect-ratio:3/1}
-.procession-art img{display:block;width:100%;height:100%;object-fit:contain}
-.procession-caption{display:flex;align-items:center;justify-content:center;gap:20px;margin:24px 0 0;color:#906c36;font:italic 16px/1.6 'Playfair Display',serif;text-align:center}
-.procession-caption>span{width:64px;height:1px;background:linear-gradient(90deg,transparent,#c6a979);flex:none}
-.procession-caption>span:last-child{transform:rotate(180deg)}
-.procession-divider.reveal-ready{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-.procession-divider.reveal-ready.is-visible{opacity:1;transform:translateY(0)}
-@media(max-width:760px){.procession-divider{margin-bottom:0;padding:0 0 24px}.procession-art{min-height:150px;aspect-ratio:3/1}.procession-caption{gap:12px;margin-top:18px;font-size:14px}.procession-caption>span{width:24px}}
-@media(prefers-reduced-motion:reduce){.procession-divider.reveal-ready{opacity:1;transform:none;transition:none}}
-.home-footer{padding:6px 0 24px}
-.footer-columns{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.25fr;gap:36px;padding:60px 0 48px}
-.footer-wordmark{display:inline-flex;align-items:center;gap:12px;color:#791e2c;font:500 28px 'Playfair Display',serif}
-.footer-wordmark img{width:132px;height:auto;display:block;flex:none}.footer-wordmark .footer-tagline{display:block;font:9px/1.6 'DM Sans',sans-serif;color:#947650;letter-spacing:.2px;margin-top:5px}
-.footer-brand>p,.footer-contact>p{font-size:12px;line-height:1.9;color:var(--muted);margin:18px 0 0;max-width:260px}
-.footer-brand-flourish{display:flex;align-items:center;gap:10px;width:132px;margin-top:22px;color:#b48a46}.footer-brand-flourish>span{height:1px;background:#d2b889;flex:1}.footer-brand-flourish svg{width:28px;height:22px;fill:none;stroke:currentColor;stroke-width:1}
-.footer-columns h3{font:600 10px/1.6 'DM Sans',sans-serif;letter-spacing:1.7px;text-transform:uppercase;color:#906c36;margin:8px 0 18px}
-.footer-links ul{list-style:none;padding:0;margin:0}.footer-links a,.footer-links button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 0;background:none;border:0;border-radius:0;font:400 12px/1.6 'DM Sans',sans-serif;text-align:left;color:#704950;cursor:pointer}.footer-links button{font-weight:600;color:#891e2d}.footer-links a:hover,.footer-links button:hover,.footer-email:hover,.footer-reset:hover,.footer-bottom a:hover{color:#891e2d;text-decoration:underline;text-underline-offset:4px}
-.footer-contact>p{margin:0 0 14px}.footer-email{display:inline-flex;align-items:center;gap:12px;min-height:40px;font-size:12px;color:#891e2d;font-weight:600;overflow-wrap:anywhere}.footer-reset{display:block;width:fit-content;min-height:40px;padding:9px 0;font-size:11px;color:var(--muted)}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:24px;color:#947f6a;font-size:10px;letter-spacing:.1px}.footer-bottom p{margin:0;line-height:1.8}.footer-bottom a{display:inline-flex;align-items:center;gap:12px;min-height:36px;color:#791e2c}
-.home-footer a:focus-visible,.footer-links button:focus-visible{outline:2px solid #891e2d;outline-offset:4px;border-radius:3px}
-@media(max-width:1050px){.footer-columns{grid-template-columns:1.25fr 1fr;gap:30px 44px}.footer-brand{grid-row:span 2}.footer-contact{grid-column:2}.footer-links a,.footer-links button{min-height:44px}}
-@media(max-width:760px){.footer-columns{padding:36px 0 28px;gap:28px 24px}.footer-brand{grid-column:1/-1;grid-row:auto}.footer-contact{grid-column:1/-1}.footer-brand>p{max-width:340px}.footer-columns h3{margin:0 0 12px}.footer-bottom{flex-wrap:wrap;gap:10px 20px}.footer-bottom>p:nth-child(2){flex-basis:100%;order:3}.home-footer .home-beginning .home-primary{width:100%;max-width:340px;font-size:13px;gap:12px;padding-inline:16px}.home-footer .home-beginning .home-kicker{font-size:9px}}
-.signup-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(900px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;margin:0;padding:0;border:1px solid #e8e9e2;border-radius:18px;background:var(--white);color:var(--ink);box-shadow:0 28px 90px #17251b55;scrollbar-width:thin;scrollbar-color:#cbd5cc transparent}
-.signup-dialog::backdrop{background:#300c16b8;backdrop-filter:blur(4px)}
-.signup-dialog .card{border:0;border-radius:18px;box-shadow:none;padding:30px 34px}
-.signup-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-.signup-dialog-heading .eyebrow{letter-spacing:2px}
-.signup-dialog-heading h2{margin:5px 0 0;font-size:28px}
-.signup-dialog>section>p.muted{font-size:14px!important;max-width:560px;line-height:1.6}
-.signup-dialog h3{font-size:11px!important;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);padding-top:17px;border-top:1px solid #eceee9}
-.signup-dialog form>.field:first-child{margin-top:18px}
-.signup-dialog .field{margin-top:13px}
-.signup-dialog .field label{font-size:12px;color:#515b53}
-.signup-dialog .field input:not([type=radio]):not([type=checkbox]),.signup-dialog .field select{height:44px;border:1px solid #dfe3dc;border-radius:7px;background:#fff;padding:0 12px;font:14px 'DM Sans',sans-serif;transition:border-color .15s,box-shadow .15s}
-.signup-dialog .field input:not([type=radio]):not([type=checkbox]):focus,.signup-dialog .field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #891f2917;outline:0}
-.signup-role-field{min-width:0;padding:0;border:0;margin:18px 0 0}
-.signup-role-field legend{padding:0;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--ink)}
-.signup-dialog .signup-role-field .choice-list label{align-items:center;min-height:48px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
-.signup-dialog .signup-role-field .choice-list label:has(input:checked){border-color:var(--green);background:#fcf0e8}
-.signup-dialog .signup-role-field .choice-list input[type=radio]{appearance:auto;-webkit-appearance:radio;width:20px;height:20px;min-width:20px;min-height:20px;flex:0 0 20px;padding:0;margin:0;border:initial;border-radius:50%;background:initial;accent-color:var(--green);color-scheme:light;box-shadow:none}
-.signup-dialog .signup-role-field .choice-list input[type=radio]:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-@media(max-width:760px){.signup-dialog .field input:not([type=radio]):not([type=checkbox]),.signup-dialog .field select{font-size:16px}}
-.signup-dialog .name-fields{gap:15px}
-.heritage-home .signup-dialog .button.full{min-height:46px;margin-top:24px;background:#f0dfda;border-color:#dec1b8;color:#791e2c;box-shadow:none}.heritage-home .signup-dialog .button.full:hover{background:#e8cec7;border-color:#cfaaa0;color:#791e2c;box-shadow:none}
-.signup-dialog .fineprint{font-size:11px;line-height:1.6;margin-top:12px}
-.signup-dialog:focus{outline:none}.signup-dialog .details-section .field{margin-top:0}.signup-contact-fields{display:grid;gap:16px}
-@media(max-width:520px){.signup-open{margin-top:24px}.signup-dialog{width:calc(100% - 18px);max-height:calc(100dvh - 18px);border-radius:14px}.signup-dialog .card{padding:22px 18px}.signup-dialog-heading h2{font-size:24px}.signup-dialog .name-fields{grid-template-columns:1fr;gap:0}}
-
-
-.heritage-home .signup-dialog{border-color:#d8bf93}.heritage-home .signup-dialog .details-section{background:#fffcf6}.heritage-home .signup-dialog .field label{color:#60474a}.heritage-home .signup-dialog .field input:focus{border-color:#891e2d}.heritage-home .signup-dialog-heading .eyebrow{color:#906c36}
-@media(min-width:761px) and (max-width:1050px){.home-hero{gap:36px}.hero-art{padding:24px 8px}.invitation-heading{font-size:22px}.invitation-topline{font-size:8px;letter-spacing:1.5px}.invitation-caption{font-size:9px;letter-spacing:.5px}.hero-actions{gap:16px}.home-beginning{gap:20px;padding:28px}.beginning-lotus{display:none}}
-@media(max-width:760px){.heritage-home .topbar{height:80px;min-height:80px;padding:8px 24px;align-items:center}.heritage-home .brand img{width:120px;height:42px}.heritage-home .nav{gap:16px}.heritage-home .nav a:first-child{display:inline-flex}.heritage-home .nav .nav-cta{min-height:42px;padding:8px 18px}.wedding-home{padding:0 24px}.home-hero{grid-template-columns:minmax(0,1fr);gap:48px;padding:44px 0 24px}.hero-copy h1{font-size:clamp(36px,7.8vw,54px);letter-spacing:-1.1px;margin-top:18px}.hero-description{max-width:500px}.hero-actions{gap:20px}.hero-footnote{margin-top:24px}.hero-art{width:min(100%,420px);justify-self:center;padding-inline:12px}.invitation-heading{font-size:22px}.invitation-caption{font-size:9px;letter-spacing:.4px}.invitation-topline{font-size:8px;letter-spacing:1.5px;margin-bottom:8px}.planner-section{padding:48px 0 52px}.section-heading{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:28px}.section-heading h2{font-size:36px}.section-heading>p{max-width:480px}.planner-features{grid-template-columns:minmax(0,1fr);gap:0}.planner-feature{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}.planner-feature:last-child{border-bottom:0;padding:28px 0 0}.planner-feature h3{margin-top:20px}.planner-feature p{max-width:500px}.home-beginning{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 20px}.beginning-lotus{width:48px;height:36px}.home-beginning h2{font-size:28px}.home-beginning .home-primary{margin-left:0}.home-kicker{font-size:9px;letter-spacing:1.5px}}
-@media(max-width:480px){.heritage-home .topbar{padding-inline:18px;gap:10px}.heritage-home .nav{gap:8px}.heritage-home .nav .nav-register{padding:10px;font-size:11px;gap:6px}.heritage-home .nav .nav-cta{padding:9px 10px;font-size:11px;gap:6px}.heritage-home .nav .button-icon{width:14px;height:14px}.heritage-home .brand img{width:92px;height:32px}.heritage-home .home-primary.hero-membership{font-size:15px;padding:16px 20px;gap:10px}.hero-membership>span{margin-left:0}}
-@media(max-width:380px){.heritage-home .home-primary.hero-membership{font-size:14px;padding:14px;gap:8px}.heritage-home .nav .nav-register{font-size:11px;padding:10px 6px;gap:6px}.heritage-home .brand img{width:56px;height:26px}.heritage-home .nav .nav-cta{font-size:11px;padding:9px 6px;gap:6px}.heritage-home .nav .button-icon{width:14px;height:14px}.heritage-home .nav{gap:6px}.wedding-home{padding:0 18px}.heritage-home .topbar{padding-inline:18px}.heritage-home .nav{gap:6px;font-size:12px}.hero-copy h1{font-size:35px}.home-primary{max-width:100%}.hero-actions{align-items:flex-start;flex-direction:column}.invitation-heading{font-size:16px}.invitation-caption{font-size:8px;letter-spacing:0}.invitation-divider{margin-top:6px;font-size:14px}.invitation-topline{font-size:7px;letter-spacing:1px}}
-</style>
 {% if form.errors %}<script>document.getElementById('signup-dialog').showModal();</script>{% endif %}
 <script>
-const procession=document.querySelector('.procession-divider');
-if(procession && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const processionObserver=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.isIntersecting)){
-      procession.classList.add('is-visible');
-      processionObserver.disconnect();
-    }
-  },{threshold:0.15});
-  procession.classList.add('reveal-ready');
-  processionObserver.observe(procession);
-}
 const signupDialog=document.getElementById('signup-dialog');
 document.querySelectorAll('[data-signup-open]').forEach(button=>button.addEventListener('click',()=>signupDialog.showModal()));
 signupDialog.addEventListener('click',function(event){if(event.target===this){const bounds=this.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)this.close();}});
