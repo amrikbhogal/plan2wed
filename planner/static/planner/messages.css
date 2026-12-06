@@ -41,7 +41,7 @@
 .message-copy strong { display: block; font-size: 12px; line-height: 1.7; font-weight: 600; color: var(--notice-accent); }
 .message-copy p { margin: 4px 0 0; font-size: 13px; line-height: 1.65; white-space: pre-line; }
 .message-dismiss { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-top: -6px; border: 0; border-radius: 50%; background: transparent; color: #766b60; cursor: pointer; }
-.message-dismiss svg { width: 16px; height: 16px; }
+.message-dismiss svg { width: var(--action-icon-size, 18px); height: var(--action-icon-size, 18px); }
 .message-dismiss:hover { background: #493b360a; color: #791e2c; }
 .message-dismiss:focus-visible { outline: 2px solid #891e2d; outline-offset: -3px; }
 @media (max-width: 480px) {

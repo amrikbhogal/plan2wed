@@ -1,3 +1,4 @@
+:root{--action-icon-size:18px}
 /* Shared action controls, including the native upload picker button. */
 .form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
 .button,.status-select,.nav .nav-cta,input[type="file"]::file-selector-button{
@@ -15,7 +16,7 @@ select.status-select{display:inline-block;padding-right:28px}
 :is(.button,.status-select,.nav .nav-cta):active{box-shadow:none}
 :is(.button,.status-select,.nav .nav-cta):focus-visible,input[type="file"]:focus-visible{outline:2px solid var(--green);outline-offset:3px;box-shadow:0 0 0 5px #416b5814}
 :is(.button,.status-select,.nav .nav-cta):disabled,input[type="file"]:disabled::file-selector-button{opacity:.5;cursor:not-allowed;box-shadow:none}
-.button .button-icon,.status-select .button-icon,.nav-cta .button-icon{width:16px;height:16px;flex-shrink:0;opacity:.85}
+.button .button-icon,.status-select .button-icon,.nav-cta .button-icon{width:var(--action-icon-size);height:var(--action-icon-size);flex-shrink:0;opacity:.85}
 .button-danger{background:#fbf3f0;border-color:#ecd9d2;color:#975447}
 .button-danger:hover{background:#f5e5df;border-color:#d6afa3;color:#7c3e33}
 .button-danger:focus-visible{outline-color:#975447}
@@ -26,3 +27,5 @@ input[type="file"]:disabled{cursor:not-allowed}
 .dialog-close:focus-visible{outline:2px solid var(--green);outline-offset:3px;box-shadow:0 0 0 5px #416b5814}
 
 .button.icon-action,.status-select.icon-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px;aspect-ratio:1;border-radius:50%;padding:0;flex:0 0 44px;line-height:1}
+
+.event-description > span,.event-description-trigger > span{display:block;width:var(--action-icon-size);height:var(--action-icon-size);font-size:var(--action-icon-size);line-height:1}
