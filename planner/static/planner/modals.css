@@ -21,8 +21,8 @@ dialog button.modal-close {
 }
 dialog button.modal-close svg {
   display: block;
-  width: var(--action-icon-size, 18px);
-  height: var(--action-icon-size, 18px);
+  width: var(--action-icon-size, 20px);
+  height: var(--action-icon-size, 20px);
   fill: none;
   stroke: currentColor;
   stroke-width: 2;

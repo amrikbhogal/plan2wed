@@ -1,4 +1,4 @@
-:root{--action-icon-size:18px}
+:root{--action-icon-size:20px}
 /* Shared action controls, including the native upload picker button. */
 .form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
 .button,.status-select,.nav .nav-cta,input[type="file"]::file-selector-button{
@@ -28,4 +28,4 @@ input[type="file"]:disabled{cursor:not-allowed}
 
 .button.icon-action,.status-select.icon-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;max-height:44px;aspect-ratio:1;border-radius:50%;padding:0;flex:0 0 44px;line-height:1}
 
-.event-description > span,.event-description-trigger > span{display:block;width:var(--action-icon-size);height:var(--action-icon-size);font-size:var(--action-icon-size);line-height:1}
+.event-description > span,.event-description-trigger > span{display:block;flex-shrink:0;width:var(--action-icon-size);height:var(--action-icon-size);font-size:var(--action-icon-size);line-height:1}
