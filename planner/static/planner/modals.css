@@ -31,3 +31,18 @@ dialog button.modal-close svg {
 dialog button.modal-close:hover { background: var(--cream); color: var(--ink); }
 dialog button.modal-close:focus-visible { outline: none; border-color: var(--green); background: var(--cream); color: var(--green); box-shadow: none; }
 .event-description-dialog > .modal-close { float: right; }
+
+/* Keep Yes/No controls circular instead of inheriting pill-shaped padding. */
+.delete-confirmation .form-actions > button.status-select {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  max-width: 48px;
+  max-height: 48px;
+  flex: 0 0 48px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+}
