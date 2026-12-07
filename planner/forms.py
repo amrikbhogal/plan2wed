@@ -1,3 +1,4 @@
+from .models import guests_for_event
 from .event_descriptions import EVENT_DESCRIPTIONS
 from django import forms
 from django.contrib.auth import get_user_model
@@ -298,6 +299,7 @@ class WeddingGuestForm(forms.ModelForm):
     def __init__(self, *args, budget, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["events"].queryset = WeddingEvent.objects.filter(budget=budget)
+        self.fields["rsvp_status"].help_text = "Changing this overall status replaces individual event replies. Use RSVP report to view replies by event."
 
 
 class SeatingTableForm(forms.ModelForm):
@@ -317,7 +319,7 @@ class SeatingTableForm(forms.ModelForm):
     def __init__(self, *args, event, **kwargs):
         super().__init__(*args, **kwargs)
         self.instance.event = event
-        self.fields["guests"].queryset = event.guests.filter(budget=event.budget).exclude(rsvp_status=WeddingGuest.RSVPStatus.DECLINED)
+        self.fields["guests"].queryset = guests_for_event(event).exclude(event_rsvp_status=WeddingGuest.RSVPStatus.DECLINED)
         if self.instance.pk and not self.is_bound:
             self.initial["guests"] = self.instance.assignments.values_list("guest_id", flat=True)
 

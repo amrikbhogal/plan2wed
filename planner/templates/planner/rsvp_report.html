@@ -8,7 +8,7 @@
     <div class="field"><label for="report-status">Show guests</label><select name="status" id="report-status"><option value="attending"{% if status_filter == 'attending' %} selected{% endif %}>Accepted / attending</option><option value="invited"{% if status_filter == 'invited' %} selected{% endif %}>Awaiting reply</option><option value="declined"{% if status_filter == 'declined' %} selected{% endif %}>Declined</option><option value=""{% if status_filter == '' %} selected{% endif %}>All guests</option></select></div>
     <button class="button" type="submit">Update report</button>
   </form>
-  <p class="muted">{% if selected_event %}Event: <strong>{{ selected_event.name }}</strong>.{% else %}Entire guest list: each person is counted once, including guests not yet assigned to an event.{% endif %} Accepted means the guest’s saved RSVP is <strong>Attending</strong>. RSVP status is shared across their invited events.</p>
+  <p class="muted">{% if selected_event %}Event: <strong>{{ selected_event.name }}</strong>.{% else %}Entire guest list: each person is counted once, including guests not yet assigned to an event.{% endif %} Event reports use each event’s individual reply. Overall, a guest is attending if they accepted any event.</p>
   <div class="stats rsvp-totals">
     <div class="stat"><div class="stat-label">Total guests</div><div class="stat-value">{{ summary.total }}</div></div>
     <div class="stat"><div class="stat-label">Accepted / attending</div><div class="stat-value">{{ summary.accepted }}</div></div>
@@ -21,7 +21,7 @@
     {% if not selected_event %}<p class="muted">A guest invited to multiple events appears in each event’s count. Event totals should not be added together to calculate unique guests.</p>{% endif %}
   </section>
   <section aria-labelledby="rsvp-guests-heading"><h2 id="rsvp-guests-heading">{{ status_label }}{% if selected_event %} · {{ selected_event.name }}{% endif %}</h2>
-    <div class="table-card"><table><thead><tr><th scope="col">Guest</th><th scope="col">RSVP</th><th scope="col">Invited events</th></tr></thead><tbody>{% for guest in guests %}<tr><td><strong>{{ guest }}</strong></td><td>{% if guest.rsvp_status == 'attending' %}Accepted / attending{% elif guest.rsvp_status == 'invited' %}Awaiting reply{% else %}Declined{% endif %}</td><td>{% for event in guest.events.all %}{{ event.name }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned{% endfor %}</td></tr>{% empty %}<tr><td colspan="3">No guests match this selection.</td></tr>{% endfor %}</tbody></table></div>
+    <div class="table-card"><table><thead><tr><th scope="col">Guest</th><th scope="col">RSVP</th><th scope="col">Invited events</th></tr></thead><tbody>{% for guest in guests %}<tr><td><strong>{{ guest }}</strong></td><td>{% if guest.report_status == 'attending' %}Accepted / attending{% elif guest.report_status == 'invited' %}Awaiting reply{% else %}Declined{% endif %}</td><td>{% for event in guest.report_events %}{{ event.name }} ({{ event.status }}){% if not forloop.last %}, {% endif %}{% empty %}Not assigned{% endfor %}</td></tr>{% empty %}<tr><td colspan="3">No guests match this selection.</td></tr>{% endfor %}</tbody></table></div>
   </section>
 </main>
 <style>

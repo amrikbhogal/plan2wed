@@ -1,3 +1,4 @@
+from .models import guests_for_event
 import csv
 import io
 import secrets
@@ -619,8 +620,11 @@ def guest_list(request):
             if guest_form.is_valid():
                 guest = guest_form.save(commit=False)
                 guest.budget = budget
-                guest.save()
-                guest_form.save_m2m()
+                with transaction.atomic():
+                    if action == 'update_guest' and 'rsvp_status' in guest_form.changed_data:
+                        guest.event_responses.all().delete()
+                    guest.save()
+                    guest_form.save_m2m()
                 messages.success(request, 'Guest updated.' if action == 'update_guest' else 'Guest added to your list.')
                 return redirect("guest_list")
         elif action == "delete_guest":
@@ -690,7 +694,10 @@ def guest_list(request):
 
     guests = budget.guests.all()
     if selected_event:
-        guests = guests.filter(events=selected_event).distinct()
+        guests = guests_for_event(selected_event)
+    for guest in guests:
+        guest.list_status = getattr(guest, 'event_rsvp_status', guest.rsvp_status)
+        guest.list_status_label = dict(WeddingGuest.RSVPStatus.choices)[guest.list_status]
     return render(request, "planner/guest_list.html", {
         "budget": budget,
         "selected_event": selected_event,
@@ -777,7 +784,7 @@ def table_plan(request, event_id):
                     ])
                     messages.success(request, "Table plan saved.")
                     return redirect("table_plan", event_id=event.pk)
-    eligible = event.guests.filter(budget=event.budget).exclude(rsvp_status=WeddingGuest.RSVPStatus.DECLINED)
+    eligible = guests_for_event(event).exclude(event_rsvp_status=WeddingGuest.RSVPStatus.DECLINED)
     assignments = event.seating_assignments.filter(guest__in=eligible)
     tables = list(event.seating_tables.prefetch_related("assignments__guest"))
     eligible_ids = set(eligible.values_list("pk", flat=True))

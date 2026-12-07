@@ -377,6 +377,25 @@ class WeddingGuest(models.Model):
         return f"{self.first_name} {self.last_name}".strip()
 
 
+class GuestEventRSVP(models.Model):
+    guest = models.ForeignKey(WeddingGuest, on_delete=models.CASCADE, related_name="event_responses")
+    event = models.ForeignKey(WeddingEvent, on_delete=models.CASCADE, related_name="guest_responses")
+    status = models.CharField(max_length=10, choices=WeddingGuest.RSVPStatus.choices)
+    responded_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["guest", "event"], name="unique_guest_event_rsvp")]
+
+
+def guests_for_event(event):
+    """Use an event reply when present, otherwise retain the host's guest RSVP."""
+    from django.db.models import OuterRef, Subquery
+    from django.db.models.functions import Coalesce
+    response = GuestEventRSVP.objects.filter(guest_id=OuterRef('pk'), event=event)
+    return event.guests.filter(budget_id=event.budget_id).annotate(
+        event_rsvp_status=Coalesce(Subquery(response.values('status')[:1]), 'rsvp_status'))
+
+
 class SeatingTable(models.Model):
     event = models.ForeignKey(WeddingEvent, on_delete=models.CASCADE, related_name="seating_tables")
     name = models.CharField(max_length=80)

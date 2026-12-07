@@ -1,4 +1,4 @@
-"""Private, revocable invitation links: one guest response for all invited events."""
+"""Private, revocable invitation links: individual replies for each invited event."""
 import uuid
 
 from django.conf import settings
@@ -15,7 +15,7 @@ from reportlab.graphics import renderSVG
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 
-from .models import Member, WeddingGuest
+from .models import Member, WeddingGuest, GuestEventRSVP, SeatingAssignment
 
 
 def invitation_url(guest):
@@ -62,8 +62,12 @@ def guest_invitation(request, guest_id):
             else:
                 return private_response(HttpResponse('Choose a valid invitation action.', status=400))
         return redirect('guest_invitation', guest_id=guest.pk)
+    events = list(invited_events(guest))
+    replies = {reply.event_id: reply.get_status_display() for reply in guest.event_responses.all()}
+    for event in events:
+        event.reply_label = replies.get(event.pk, guest.get_rsvp_status_display())
     return private_response(render(request, 'planner/guest_invitation.html', {
-        'guest': guest, 'events': invited_events(guest),
+        'guest': guest, 'events': events,
         'invitation_url': invitation_url(guest) if guest.rsvp_token else '',
     }))
 
@@ -100,20 +104,33 @@ def guest_rsvp(request, token):
         ).first()
         if guest is None or not invited_events(guest).exists():
             return private_response(render(request, 'planner/guest_rsvp.html', {'available': False}, status=404))
+        events = list(invited_events(guest))
+        replies = {reply.event_id: reply.status for reply in guest.event_responses.all()}
         error = ''
         if request.method == 'POST':
-            response = request.POST.get('response')
-            if response not in {WeddingGuest.RSVPStatus.ATTENDING, WeddingGuest.RSVPStatus.DECLINED}:
-                error = 'Please choose Accept all or Decline all.'
+            # Keep bulk replies compatible with previously printed/open invitations.
+            bulk = request.POST.get('response')
+            submitted = {event.pk: request.POST.get(f'response_{event.pk}', bulk) for event in events}
+            allowed = {WeddingGuest.RSVPStatus.ATTENDING, WeddingGuest.RSVPStatus.DECLINED}
+            unknown = {key for key in request.POST if key.startswith('response_')} - {f'response_{event.pk}' for event in events}
+            if unknown or any(value not in allowed for value in submitted.values()):
+                error = 'Please accept or decline each invited event.'
             else:
-                guest.rsvp_status = response
-                guest.rsvp_responded_at = timezone.now()
+                now = timezone.now()
+                for event in events:
+                    status = submitted[event.pk]
+                    GuestEventRSVP.objects.update_or_create(
+                        guest=guest, event=event, defaults={'status': status, 'responded_at': now})
+                    if status == WeddingGuest.RSVPStatus.DECLINED:
+                        SeatingAssignment.objects.filter(guest=guest, event=event).delete()
+                guest.rsvp_status = 'attending' if 'attending' in submitted.values() else 'declined'
+                guest.rsvp_responded_at = now
                 guest.save(update_fields=['rsvp_status', 'rsvp_responded_at'])
                 return redirect(reverse('guest_rsvp', args=[token]) + '?saved=1')
-        # Do not expose event notes, other guests or contact details on public pages.
-        events = [{'name': event.name, 'date': event.event_date,
+        events = [{'id': event.pk, 'name': event.name, 'date': event.event_date,
+                   'status': request.POST.get(f'response_{event.pk}', replies.get(event.pk, guest.rsvp_status)),
                    'venue': event.venue.name if event.venue and event.venue.budget_id == guest.budget_id else ''}
-                  for event in invited_events(guest)]
+                  for event in events]
         return private_response(render(request, 'planner/guest_rsvp.html', {
             'available': True, 'guest': guest, 'couple_name': guest.budget.member.couple_name,
             'events': events, 'error': error,

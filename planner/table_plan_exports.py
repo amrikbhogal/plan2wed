@@ -1,4 +1,5 @@
 """Private seating-plan previews, PDF downloads and explicitly requested emails."""
+from .models import guests_for_event
 import io
 import logging
 from pathlib import Path
@@ -36,7 +37,7 @@ class TablePlanEmailForm(forms.Form):
 
 
 def plan_sections(event):
-    eligible = event.guests.filter(budget_id=event.budget_id).exclude(rsvp_status=WeddingGuest.RSVPStatus.DECLINED)
+    eligible = guests_for_event(event).exclude(event_rsvp_status=WeddingGuest.RSVPStatus.DECLINED)
     eligible_ids = set(eligible.values_list('pk', flat=True))
     sections, seated = [], set()
     for table in event.seating_tables.prefetch_related('assignments__guest'):

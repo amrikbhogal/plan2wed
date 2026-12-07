@@ -37,7 +37,7 @@ class RSVPReportTests(TestCase):
         self.assertEqual((rows['Reception'].invited_count, rows['Reception'].accepted_count, rows['Reception'].declined_count), (2, 1, 1))
         self.assertNotContains(response, 'Private Event')
         self.assertNotContains(response, 'Private Guest')
-        self.assertContains(response, 'RSVP status is shared')
+        self.assertContains(response, 'Event reports use each event')
         self.assertIn('no-store', response.headers['Cache-Control'])
 
     def test_event_and_status_filter_summary_is_independent_of_list(self):

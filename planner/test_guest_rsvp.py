@@ -51,7 +51,7 @@ class GuestOnlineRSVPTests(TestCase):
         WeddingGuest.objects.create(budget=self.budget, first_name='OtherPrivateGuest')
         response = self.visitor.get(url)
         self.assertEqual(response.status_code, 200)
-        for visible in ['Taylor', 'Alex &amp; Sam', 'Ceremony', 'Reception', 'Accept all', 'Decline all']:
+        for visible in ['Taylor', 'Alex &amp; Sam', 'Ceremony', 'Reception', 'Accept', 'Decline', 'Save replies']:
             self.assertContains(response, visible)
         for hidden in ['guest-private@example.com', 'Private guest notes', 'Private event notes', 'OtherPrivateGuest']:
             self.assertNotContains(response, hidden)
@@ -179,3 +179,45 @@ class GuestOnlineRSVPTests(TestCase):
 
     def test_guest_list_has_invitation_management_link(self):
         self.assertContains(self.client.get(reverse('guest_list')), self.owner_url)
+
+    def test_individual_event_replies_and_updates_feed_reports(self):
+        from .models import GuestEventRSVP, guests_for_event
+        url = self.enable()
+        data = {f'response_{self.event.pk}': 'attending', f'response_{self.reception.pk}': 'declined'}
+        self.assertEqual(self.visitor.post(url, data).status_code, 302)
+        self.assertEqual(GuestEventRSVP.objects.filter(guest=self.guest).count(), 2)
+        self.assertEqual(guests_for_event(self.event).get().event_rsvp_status, 'attending')
+        self.assertEqual(guests_for_event(self.reception).get().event_rsvp_status, 'declined')
+        for event, accepted, declined in [(self.event, 1, 0), (self.reception, 0, 1)]:
+            report = self.client.get(reverse('rsvp_report'), {'event': event.pk, 'status': ''})
+            self.assertEqual(report.context['summary']['accepted'], accepted)
+            self.assertEqual(report.context['summary']['declined'], declined)
+            self.assertEqual(report.context['event_rows'][0].accepted_count, accepted)
+        page = self.visitor.get(url)
+        self.assertContains(page, f'name="response_{self.reception.pk}" value="declined" required checked')
+        data[f'response_{self.reception.pk}'] = 'attending'
+        self.assertEqual(self.visitor.post(url, data).status_code, 302)
+        self.assertEqual(guests_for_event(self.reception).get().event_rsvp_status, 'attending')
+
+    def test_invalid_or_uninvited_event_response_is_atomic(self):
+        from .models import GuestEventRSVP
+        url = self.enable()
+        for data in [
+            {f'response_{self.event.pk}': 'attending'},
+            {f'response_{self.event.pk}': 'attending', f'response_{self.reception.pk}': 'bad'},
+            {f'response_{self.event.pk}': 'attending', f'response_{self.reception.pk}': 'declined', 'response_999999': 'attending'},
+        ]:
+            self.assertEqual(self.visitor.post(url, data).status_code, 400)
+            self.assertFalse(GuestEventRSVP.objects.filter(guest=self.guest).exists())
+
+    def test_declining_one_event_releases_only_its_seat(self):
+        from .models import SeatingTable, SeatingAssignment, GuestEventRSVP
+        url = self.enable()
+        for event in [self.event, self.reception]:
+            table = SeatingTable.objects.create(event=event, name='Family', capacity=5)
+            SeatingAssignment.objects.create(event=event, table=table, guest=self.guest)
+        self.visitor.post(url, {f'response_{self.event.pk}': 'attending', f'response_{self.reception.pk}': 'declined'})
+        self.assertTrue(SeatingAssignment.objects.filter(guest=self.guest, event=self.event).exists())
+        self.assertFalse(SeatingAssignment.objects.filter(guest=self.guest, event=self.reception).exists())
+        self.guest.events.remove(self.reception)
+        self.assertFalse(GuestEventRSVP.objects.filter(guest=self.guest, event=self.reception).exists())
