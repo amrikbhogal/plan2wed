@@ -81,3 +81,8 @@
 .nav-label-short{display:none}
 .heritage-home .page-scroll-cue{display:none}
 @media(max-width:760px){.nav-label-full{display:none}.nav-label-short{display:inline}.invitation-heading{font-size:22px;white-space:nowrap}}
+
+/* Faint heritage motifs sit behind homepage content and never intercept clicks. */
+.wedding-home{position:relative;isolation:isolate}
+.wedding-home::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:url("mandala-watermark.svg"),url("paisley-watermark.svg"),url("mandala-watermark.svg"),url("paisley-watermark.svg");background-repeat:no-repeat;background-size:540px,230px,420px,200px;background-position:right -210px top -160px,left -75px top 370px,right -190px top 850px,left 24px bottom 150px}
+@media(max-width:760px){.wedding-home::before{opacity:.11;background-size:340px,150px,300px,150px;background-position:right -160px top -90px,left -70px top 650px,right -150px top 1450px,left -50px bottom 230px}}
