@@ -79,5 +79,4 @@
 /* Keep the narrow header and invitation readable without wrapping controls. */
 .heritage-home .nav .nav-cta,.heritage-home .nav .nav-register{white-space:nowrap;flex-shrink:0}
 .nav-label-short{display:none}
-.heritage-home .page-scroll-cue{display:none}
 @media(max-width:760px){.nav-label-full{display:none}.nav-label-short{display:inline}.invitation-heading{font-size:22px;white-space:nowrap}}

@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}My account · Plan2Wed{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'planner/heritage-watermarks.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'planner/heritage-watermarks.css' %}?v=2">
 <main class="page dashboard heritage-watermarks">
   {% if member %}
     <div class="heading-row"><div><div class="eyebrow">{% if member.signup_role == 'representative' %}Wedding plan{% else %}Joint Plan2Wed membership{% endif %}</div><h1>Welcome, {% if member.signup_role == 'couple' and budget and budget.bride_name and budget.groom_name %}{{ budget.bride_name }} &amp; {{ budget.groom_name }}{% else %}{{ member.first_name }}{% endif %}.</h1><p class="muted" style="margin:0">{% if member.signup_role == 'representative' %}You’re managing this couple’s wedding plan · {% else %}One shared account for the couple · {% endif %}Membership: <strong>{{ member.get_status_display }}</strong></p></div><a class="status-select" href="{% url 'member_profile' %}"><svg class="button-icon" aria-hidden="true"><use href="#icon-pencil"></use></svg>Update profile</a></div>
