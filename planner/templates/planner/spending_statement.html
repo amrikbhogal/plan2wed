@@ -11,7 +11,7 @@
     <div class="stat"><div class="stat-label">Total budget</div><div class="stat-value">{{ budget.allocated|default:0|floatformat:2 }}</div></div>
     <div class="stat"><div class="stat-label">Total spent</div><div class="stat-value">{{ spent|floatformat:2 }}</div></div>
     <div class="stat"><div class="stat-label">Pending expenses</div><div class="stat-value">{{ pending|floatformat:2 }}</div></div>
-    <div class="stat"><div class="stat-label">Available balance</div><div class="stat-value">{{ remaining|floatformat:2 }}</div></div>
+    <div class="stat balance-stat{% if remaining < 0 %} balance-negative{% endif %}"><div class="stat-label">Available balance</div><div class="stat-value">{{ remaining|floatformat:2 }}</div></div>
   </div>
   {% for section in sections %}
   <section class="statement-event" aria-labelledby="event-{{ section.event.pk }}">

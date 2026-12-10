@@ -14,7 +14,7 @@
           <div class="stat"><div class="stat-label">Total budget</div><div class="stat-value">{{ budget.allocated|floatformat:2 }}</div></div>
           <div class="stat"><div class="stat-label">Spent so far</div><div class="stat-value">{{ budget.spent|floatformat:2 }}</div></div>
           <div class="stat"><div class="stat-label">Pending expenses</div><div class="stat-value">{{ budget.pending|floatformat:2 }}</div></div>
-          <div class="stat"><div class="stat-label">Available balance</div><div class="stat-value">{{ budget.remaining|floatformat:2 }}</div></div>
+          <div class="stat balance-stat{% if budget.remaining < 0 %} balance-negative{% endif %}"><div class="stat-label">Available balance</div><div class="stat-value">{{ budget.remaining|floatformat:2 }}</div></div>
         </div>
         <p class="muted" style="font-size:12px;margin-top:-12px">Available balance = total budget − spent − pending. Event shopping lists update spent and pending automatically.</p>
       {% else %}<p class="muted">Add your wedding details below to get started.</p>{% endif %}
