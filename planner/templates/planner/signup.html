@@ -4,7 +4,7 @@
 {% block home_nav %}{% if not user.is_authenticated %}<button class="button nav-register" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog" aria-label="Register membership"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg><span class="nav-label-full">Register membership</span><span class="nav-label-short" aria-hidden="true">Join now</span></button>{% endif %}{% endblock %}
 {% block body_class %}heritage-home{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=5">
 <link rel="stylesheet" href="{% static 'planner/heritage-watermarks.css' %}?v=3">
 <main class="wedding-home heritage-watermarks">
   <svg class="home-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -15,6 +15,7 @@
       <div class="home-kicker"><span></span> Rooted in tradition. Designed for today.</div>
       <h1 id="home-title">All the moments.<br>All your people.<br><em>One beautiful day.</em></h1>
       <p class="hero-intro">A little less to organise.<br>A little more to look forward to.</p>
+      <p class="hero-availability">Currently designed for Sikh weddings. Support for weddings of other religions is coming soon.</p>
 
       <div class="hero-actions">
         <button class="button home-primary hero-membership" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg>Create your membership <span aria-hidden="true">↗</span></button>

@@ -12,6 +12,7 @@
 .hero-copy h1{font-size:clamp(42px,4.6vw,66px);line-height:1.1;letter-spacing:-2.4px;color:var(--green);margin:22px 0 24px;font-weight:500}
 .hero-copy h1 em,.section-heading h2 em,.traditions-copy h2 em{color:#a47b3c;font-weight:500}
 .hero-intro{font-size:18px;line-height:1.6;color:var(--muted);margin:0;max-width:440px}
+.hero-availability{max-width:440px;margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:#f3e9e2;color:var(--ink);font-size:14px;line-height:1.6}
 .hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px}
 .heritage-home .home-primary{min-height:50px;padding:14px 22px;border-radius:999px;background:var(--green);border-color:var(--green);color:white;font-size:14px;font-weight:600;box-shadow:none;gap:14px}
 .heritage-home .home-primary:hover{background:var(--green-dark);border-color:var(--green-dark)}
