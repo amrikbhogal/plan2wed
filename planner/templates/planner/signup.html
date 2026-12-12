@@ -4,7 +4,7 @@
 {% block home_nav %}{% if not user.is_authenticated %}<button class="button nav-register" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog" aria-label="Register membership"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg><span class="nav-label-full">Register membership</span><span class="nav-label-short" aria-hidden="true">Join now</span></button>{% endif %}{% endblock %}
 {% block body_class %}heritage-home{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=6">
 <link rel="stylesheet" href="{% static 'planner/heritage-watermarks.css' %}?v=3">
 <main class="wedding-home heritage-watermarks">
   <svg class="home-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -26,7 +26,7 @@
     <div class="hero-art" aria-label="Plan2Wed, a beautiful beginning">
       <div class="art-label"><span class="art-label-dot" aria-hidden="true"></span>Your wedding, all together<span aria-hidden="true">✧</span></div>
       <div class="invitation">
-        <img class="invitation-flowers" src="{% static 'planner/indian_wedding_flowers.png' %}" alt="" aria-hidden="true" width="1312" height="1199">
+        <img class="invitation-flowers" src="{% static 'planner/wedding_table_flowers.png' %}" alt="" aria-hidden="true" width="2172" height="724">
         <div class="invitation-topline">A beautiful beginning</div>
         <img class="invitation-logo" src="{% static 'planner/plan2wed_logo_lotus_woven_leaves_v2.png' %}" alt="Plan2Wed" width="2172" height="724">
         <div class="invitation-divider"><span></span><span aria-hidden="true">✧</span><span></span></div>

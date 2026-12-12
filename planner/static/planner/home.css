@@ -23,7 +23,7 @@
 .art-label{display:flex;align-items:center;gap:8px;color:#6d5550;font-size:11px;font-weight:500}.art-label>span:last-child{margin-left:auto;font-size:18px;color:var(--gold)}.art-label-dot{width:6px;height:6px;background:var(--gold);border-radius:50%}
 .invitation{position:relative;isolation:isolate;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:20px 12px 24px;padding:10%;border:1px solid #b2946240;border-radius:50%;background:#fffcf766}
 .invitation::before{content:"";position:absolute;inset:16px;border:1px solid #b2946220;border-radius:50%;pointer-events:none}
-.invitation-flowers{position:absolute;left:-15%;bottom:-2%;width:65%;height:auto;transform:rotate(12deg);transform-origin:50% 60%;pointer-events:none}
+.invitation-flowers{position:absolute;left:50%;bottom:-3%;width:68%;height:auto;transform:translateX(-50%);pointer-events:none}
 .invitation-topline{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#8b6733;margin-bottom:10px;white-space:nowrap}.invitation-logo{display:block;width:88%;height:auto}
 .invitation-divider{display:flex;align-items:center;gap:10px;color:var(--gold);width:40%;margin:12px 0 8px}.invitation-divider>span:first-child,.invitation-divider>span:last-child{height:1px;background:#c7ae844f;flex:1}
 .invitation-heading{font:500 clamp(20px,2vw,27px)/1.25 'Playfair Display',serif;color:var(--green);text-align:center;margin:0 0 10px}.invitation-caption{font-size:10px;color:#836f61;text-align:center;margin:0}
