@@ -90,8 +90,9 @@
 
 /* Keep the full-colour garland inside the original card dimensions. */
 .hero-garland{position:absolute;inset:8px 12px auto;display:block;width:calc(100% - 24px);height:auto;opacity:1;pointer-events:none;user-select:none;z-index:-1}
-.hero-art .art-label{position:relative;transform:translateY(32px)}
-.invitation{padding:15% 8% 5%}
+.invitation .art-label{justify-content:center;gap:6px;margin-bottom:8px;font-size:clamp(9px,2.4vw,11px);white-space:nowrap}
+.invitation .art-label>span:last-child{margin-left:0;font-size:12px}
+.invitation{margin-top:46px;padding:15% 8% 5%}
 .invitation-logo{width:80%}
 .invitation-heading{font-size:clamp(18px,1.8vw,24px);line-height:1.2;margin-bottom:8px}
 .invitation-topline{font-size:8px;letter-spacing:1.3px;margin-bottom:8px}
