@@ -87,3 +87,6 @@
   .invitation{margin-bottom:40px}
   .invitation-flowers{bottom:-12%}
 }
+
+/* Transparent garland watermark across the top of the invitation card. */
+.hero-garland{position:absolute;inset:8px 12px auto;width:calc(100% - 24px);height:auto;opacity:.16;pointer-events:none;user-select:none;z-index:-1}
