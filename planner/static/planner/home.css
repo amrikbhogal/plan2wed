@@ -81,3 +81,9 @@
 .heritage-home .nav .nav-cta,.heritage-home .nav .nav-register{white-space:nowrap;flex-shrink:0}
 .nav-label-short{display:none}
 @media(max-width:760px){.nav-label-full{display:none}.nav-label-short{display:inline}.invitation-heading{font-size:22px;white-space:nowrap}}
+
+/* Reserve space below the wording for a low, wide arrangement on phones. */
+@media(max-width:760px){
+  .invitation{padding:8% 6% 0}
+  .invitation-flowers{position:static;order:1;flex-shrink:0;width:80%;height:clamp(26px,7vw,38px);object-fit:fill;transform:none;margin:12px 0 0}
+}
