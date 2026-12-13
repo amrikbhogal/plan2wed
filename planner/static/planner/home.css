@@ -82,10 +82,10 @@
 .nav-label-short{display:none}
 @media(max-width:760px){.nav-label-full{display:none}.nav-label-short{display:inline}.invitation-heading{font-size:22px;white-space:nowrap}}
 
-/* Keep the original arrangement and lower it beneath the wording on phones. */
+/* Anchor the phone flowers to the circle edge and reserve space above the tools. */
 @media(max-width:760px){
-  .invitation{margin-bottom:40px}
-  .invitation-flowers{bottom:-16%;width:54%}
+  .invitation{margin-bottom:64px}
+  .invitation-flowers{top:calc(100% - 12px);bottom:auto;width:54%;display:block;z-index:1}
 }
 
 /* Keep the full-colour garland inside the original card dimensions. */
