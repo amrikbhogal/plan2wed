@@ -27,6 +27,7 @@ from planner.account_views import MemberLoginView, MemberLogoutView, MemberPassw
 
 urlpatterns = [
     path('', planner_views.signup, name='signup'),
+    path('privacy/', planner_views.privacy_policy, name='privacy_policy'),
     path('thanks/', planner_views.signup_complete, name='signup_complete'),
     path('verify-email/resend/', account_views.resend_verification, name='resend_verification'),
     path('verify-email/<str:token>/', account_views.verify_email, name='verify_email'),

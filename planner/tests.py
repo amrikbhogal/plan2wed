@@ -652,7 +652,7 @@ class AccountEmailTests(TestCase):
     def signup_data(self):
         return {'signup_role': 'couple', 'first_name': 'Alex', 'last_name': 'Smith',
                 'email': 'alex@example.com', 'bride_name': 'Alex', 'groom_name': 'Sam',
-                'password1': 'LongUniquePassword!2026', 'password2': 'LongUniquePassword!2026'}
+                'password1': 'LongUniquePassword!2026', 'password2': 'LongUniquePassword!2026', 'privacy_accepted': 'on'}
 
     def test_signup_emails_member_after_commit_and_stays_pending(self):
         from django.core import mail

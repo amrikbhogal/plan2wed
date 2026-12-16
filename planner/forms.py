@@ -12,6 +12,10 @@ class VerificationResendForm(forms.Form):
 
 
 class MemberSignupForm(forms.ModelForm):
+    privacy_accepted = forms.BooleanField(
+        label="I have read and agree to the Privacy and data protection policy.",
+        error_messages={"required": "Please read and agree to the Privacy and data protection policy before creating your membership."},
+    )
     signup_role = forms.ChoiceField(
         label="Who is signing up?",
         choices=[
@@ -62,7 +66,7 @@ class MemberSignupForm(forms.ModelForm):
             "signup_role",
             "bride_name", "bride_email", "bride_phone",
             "groom_name", "groom_email", "groom_phone",
-            "first_name", "last_name", "email", "phone", "password1", "password2",
+            "first_name", "last_name", "email", "phone", "password1", "password2", "privacy_accepted",
         ])
 
     def clean_email(self):

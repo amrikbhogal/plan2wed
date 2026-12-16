@@ -35,6 +35,11 @@ from .forms import VenueDirectorySearchForm
 from .models import SeatingTable, SeatingAssignment, Member, ShoppingListItem, Venue, WeddingBudget, WeddingEvent, WeddingGuest
 
 
+def privacy_policy(request):
+    from .privacy import PRIVACY_POLICY_VERSION
+    return render(request, "planner/privacy_policy.html", {"policy_version": PRIVACY_POLICY_VERSION})
+
+
 def signup(request):
     if request.method == "POST":
         form = MemberSignupForm(request.POST)
@@ -52,6 +57,9 @@ def signup(request):
                     )
                     member = form.save(commit=False)
                     member.user = user
+                    from .privacy import PRIVACY_POLICY_VERSION
+                    member.privacy_accepted_at = timezone.now()
+                    member.privacy_policy_version = PRIVACY_POLICY_VERSION
                     member.save()
                     WeddingBudget.objects.create(
                         member=member,

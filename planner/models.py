@@ -40,6 +40,8 @@ class Member(models.Model):
     signup_role = models.CharField(max_length=20, choices=SignupRole.choices, default=SignupRole.COUPLE)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     joined_at = models.DateTimeField(auto_now_add=True)
+    privacy_accepted_at = models.DateTimeField(null=True, blank=True, editable=False)
+    privacy_policy_version = models.CharField(max_length=32, blank=True, editable=False)
     email_verified_at = models.DateTimeField(null=True, blank=True, editable=False)
     email_verification_sent_at = models.DateTimeField(null=True, blank=True, editable=False)
     # Nullable so workers from the previous release can finish registrations
