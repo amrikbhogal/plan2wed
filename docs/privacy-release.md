@@ -1,9 +1,9 @@
 # Membership privacy acknowledgement: review and release
 
 This notice is a draft, not a completed GDPR compliance assessment. The operator
-confirmed on 16 December 2026 that the missing details will be supplied before
-publication. Keep this change off production until those details are supplied
-and the retention processes are ready.
+authorised deployment of the draft to the live testing site on 16 December 2026.
+Keep the draft warning visible; the operator details and retention processes must
+be finalised before general release.
 The operator supplied the name Planetbhogal.com. Confirm whether this is the legal
 controller name or a trading name; obtain the legal name, postal address and a
 working monitored privacy contact before publishing. The current contact is
@@ -15,7 +15,7 @@ info@plan2wed.co.uk.
 - Required, initially unticked checkbox, enforced by Django even when browser
   validation is bypassed. This acknowledges the policy; it is not blanket consent
   to all processing, guest consent, or consent to marketing.
-- New accounts save the UTC acceptance timestamp and notice version `2026-12-16`.
+- New accounts save the UTC acceptance timestamp and notice version `2026-12-16-v2`. Earlier test signups retain `2026-12-16`.
   Keep this version's wording in Git; assign a new version when materially changing it.
 - Existing accounts remain unacknowledged; no historical acceptance is invented.
   An existing-member notification/re-acknowledgement flow is not part of this change.
@@ -100,3 +100,17 @@ successful signup/acceptance record using a controlled test account.
 
 Some ICO guidance is being updated following the Data (Use and Access) Act 2025;
 recheck relevant requirements when finalising the operating procedures.
+
+## Expanded draft for legal review (version 2026-12-16-v2)
+
+The notice now explains membership acceptable use, professional-planner roles and
+separate Article 28 agreements, provider contracts, internal privacy/security
+procedures, rights requests, breach handling and first-party cookies. This does
+not create a completed planner DPA, provider contract or operational handbook.
+The operator and legal adviser must finalise those documents and put the described
+procedures into practice. Earlier acceptance records must retain their old version.
+No re-acceptance has been invented for existing members.
+
+Cookie descriptions reflect the current Django session/CSRF defaults; verify them
+again if settings or third-party services change. This policy edit does not install
+an optional tracking consent system or implement the retention automation.
