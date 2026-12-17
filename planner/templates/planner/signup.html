@@ -4,7 +4,7 @@
 {% block home_nav %}{% if not user.is_authenticated %}<button class="button nav-register" type="button" data-signup-open aria-haspopup="dialog" aria-controls="signup-dialog" aria-label="Register membership"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg><span class="nav-label-full">Register membership</span><span class="nav-label-short" aria-hidden="true">Join now</span></button>{% endif %}{% endblock %}
 {% block body_class %}heritage-home{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=15">
+<link rel="stylesheet" href="{% static 'planner/home.css' %}?v=16">
 <link rel="stylesheet" href="{% static 'planner/heritage-watermarks.css' %}?v=3">
 <main class="wedding-home heritage-watermarks">
   <svg class="home-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -137,7 +137,8 @@
           {{ form.privacy_accepted.errors }}
           <p>We protect your information and do not sell it or share it for other organisations’ marketing. Our policy explains essential service providers, sharing you choose and legal requirements.</p>
         </div>
-        <button class="button full" type="submit"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg>Create our membership</button>
+        <p id="signup-policy-hint" class="fineprint">Open the policy above and tick the agreement checkbox to create your membership.</p>
+        <button class="button full" id="signup-submit" type="submit" disabled aria-describedby="signup-policy-hint"><svg class="button-icon" aria-hidden="true"><use href="#icon-person-plus"></use></svg>Create our membership</button>
         <p class="fineprint">We’ll email a verification link to your login address to activate your membership. We send service emails needed for your account, such as verification and password resets. This checkbox does not sign you up for marketing.</p>
       </form>
     </section>
@@ -148,6 +149,21 @@
 {% if form.errors %}<script>document.getElementById('signup-dialog').showModal();</script>{% endif %}
 <script>
 const signupDialog=document.getElementById('signup-dialog');
+const signupPolicy=signupDialog.querySelector('.signup-policy');
+const signupAgreement=document.getElementById('{{ form.privacy_accepted.id_for_label }}');
+const signupSubmit=document.getElementById('signup-submit');
+let signupPolicyViewed=signupPolicy.open;
+function updateSignupSubmit(){
+  signupPolicyViewed=signupPolicyViewed||signupPolicy.open;
+  signupSubmit.disabled=!(signupPolicyViewed&&signupAgreement.checked);
+}
+signupPolicy.addEventListener('toggle',updateSignupSubmit);
+signupAgreement.addEventListener('change',updateSignupSubmit);
+signupSubmit.form.addEventListener('submit',event=>{
+  updateSignupSubmit();
+  if(signupSubmit.disabled)event.preventDefault();
+});
+updateSignupSubmit();
 document.querySelectorAll('[data-signup-open]').forEach(button=>button.addEventListener('click',()=>signupDialog.showModal()));
 signupDialog.addEventListener('click',function(event){if(event.target===this){const bounds=this.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)this.close();}});
 </script>

@@ -70,6 +70,7 @@
 @media(max-width:760px){.signup-dialog .field input:not([type=radio]):not([type=checkbox]),.signup-dialog .field select{font-size:16px}}
 .signup-dialog .name-fields{gap:15px}
 .heritage-home .signup-dialog .button.full{min-height:46px;margin-top:24px;background:#f0dfda;border-color:#dec1b8;color:#791e2c;box-shadow:none}.heritage-home .signup-dialog .button.full:hover{background:#e8cec7;border-color:#cfaaa0;color:#791e2c;box-shadow:none}
+.heritage-home .signup-dialog .button.full:disabled{background:#e5e5e5;border-color:#d1d1d1;color:#666;opacity:1;cursor:not-allowed;box-shadow:none}
 .signup-dialog .fineprint{font-size:11px;line-height:1.6;margin-top:12px}
 .signup-dialog:focus{outline:none}.signup-dialog .details-section .field{margin-top:0}.signup-contact-fields{display:grid;gap:16px}
 @media(max-width:520px){.signup-open{margin-top:24px}.signup-dialog{width:calc(100% - 18px);max-height:calc(100dvh - 18px);border-radius:14px}.signup-dialog .card{padding:22px 18px}.signup-dialog-heading h2{font-size:24px}.signup-dialog .name-fields{grid-template-columns:1fr;gap:0}}
