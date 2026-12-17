@@ -79,7 +79,8 @@ def signup(request):
                 return redirect("signup_complete")
     else:
         form = MemberSignupForm()
-    return render(request, "planner/signup.html", {"form": form})
+    from .privacy import PRIVACY_POLICY_VERSION
+    return render(request, "planner/signup.html", {"form": form, "policy_version": PRIVACY_POLICY_VERSION})
 
 
 def signup_complete(request):

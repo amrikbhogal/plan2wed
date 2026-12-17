@@ -45,6 +45,11 @@ class MembershipPrivacyTests(TestCase):
         self.assertContains(response, PRIVACY_POLICY_VERSION)
         response = self.client.get(reverse("signup"))
         self.assertContains(response, reverse("privacy_policy"))
+        self.assertContains(response, '<details class="signup-policy">')
+        self.assertContains(response, "Planetbhogal.com")
+        self.assertContains(response, PRIVACY_POLICY_VERSION)
+        self.assertContains(response, "Changes to this policy")
+        self.assertNotContains(response, "opens in a new tab")
         self.assertFalse(response.context["form"]["privacy_accepted"].value())
 
     def test_existing_member_has_no_invented_acceptance(self):

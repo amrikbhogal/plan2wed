@@ -127,7 +127,13 @@
 {% include 'planner/includes/detail_field.html' with field=form.password2 %}
 </div></fieldset>
         <div class="signup-privacy">
-          <label for="{{ form.privacy_accepted.id_for_label }}">{{ form.privacy_accepted }}<span>I have read and agree to the <a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">Privacy and data protection policy (opens in a new tab)</a>.</span></label>
+          <details class="signup-policy">
+            <summary>Read the Privacy and data protection policy</summary>
+            <div class="signup-policy-content">
+              {% include 'planner/includes/privacy_policy_content.html' %}
+            </div>
+          </details>
+          <label for="{{ form.privacy_accepted.id_for_label }}">{{ form.privacy_accepted }}<span>I have read and agree to the Privacy and data protection policy above.</span></label>
           {{ form.privacy_accepted.errors }}
           <p>We protect your information and do not sell it or share it for other organisations’ marketing. Our policy explains essential service providers, sharing you choose and legal requirements.</p>
         </div>
