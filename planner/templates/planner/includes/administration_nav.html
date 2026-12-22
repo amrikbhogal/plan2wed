@@ -9,4 +9,5 @@
 <a class="status-select" href="{% url 'member_list' %}" {% if not admin_section %}aria-current="page"{% endif %}>Members</a>
 <a class="status-select" href="{% url 'admin_venues' %}" {% if admin_section == 'venues' %}aria-current="page"{% endif %}>Venues</a>
 <a class="status-select" href="{% url 'admin_shopping' %}" {% if admin_section == 'shopping' %}aria-current="page"{% endif %}>Events & shopping lists</a>
+<a class="status-select" href="{% url 'admin_signup_policy' %}" {% if admin_section == 'policy' %}aria-current="page"{% endif %}>Signup policy</a>
 </nav>

@@ -29,18 +29,19 @@ from .forms import ReceiptUploadForm, ReceiptItemFormSet, ShoppingManagementImpo
 from .shopping_import import read_shopping_csv
 from .receipts import scan_receipt, receipt_items
 from .email_verification import request_email_verification
-from .models import DirectoryVenue, EventTemplate, events_named
+from .models import SignupPolicy, DirectoryVenue, EventTemplate, events_named
 from .forms import EventTemplatePlanForm
 from .forms import VenueDirectorySearchForm
 from .models import SeatingTable, SeatingAssignment, Member, ShoppingListItem, Venue, WeddingBudget, WeddingEvent, WeddingGuest
 
 
 def privacy_policy(request):
-    from .privacy import PRIVACY_POLICY_VERSION
-    return render(request, "planner/privacy_policy.html", {"policy_version": PRIVACY_POLICY_VERSION})
+    policy = SignupPolicy.objects.get(pk=1)
+    return render(request, "planner/privacy_policy.html", {"policy": policy})
 
 
 def signup(request):
+    policy = SignupPolicy.objects.get(pk=1)
     if request.method == "POST":
         form = MemberSignupForm(request.POST)
         if form.is_valid():
@@ -57,9 +58,8 @@ def signup(request):
                     )
                     member = form.save(commit=False)
                     member.user = user
-                    from .privacy import PRIVACY_POLICY_VERSION
                     member.privacy_accepted_at = timezone.now()
-                    member.privacy_policy_version = PRIVACY_POLICY_VERSION
+                    member.privacy_policy_version = policy.version
                     member.save()
                     WeddingBudget.objects.create(
                         member=member,
@@ -79,8 +79,7 @@ def signup(request):
                 return redirect("signup_complete")
     else:
         form = MemberSignupForm()
-    from .privacy import PRIVACY_POLICY_VERSION
-    return render(request, "planner/signup.html", {"form": form, "policy_version": PRIVACY_POLICY_VERSION})
+    return render(request, "planner/signup.html", {"form": form, "policy": policy})
 
 
 def signup_complete(request):

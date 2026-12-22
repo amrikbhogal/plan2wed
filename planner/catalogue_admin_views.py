@@ -6,8 +6,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
 
-from .forms import DirectoryVenueAdminForm, EventTemplateAdminForm, SuggestedShoppingItemAdminForm
-from .models import DirectoryVenue, EventTemplate, Venue
+from .forms import SignupPolicyForm, DirectoryVenueAdminForm, EventTemplateAdminForm, SuggestedShoppingItemAdminForm
+from .models import SignupPolicy, DirectoryVenue, EventTemplate, Venue
 
 
 def record_id(value):
@@ -80,3 +80,17 @@ def shopping(request):
     if query:
         templates = templates.filter(name__icontains=query)
     return render(request, 'planner/admin_shopping.html', {'templates': templates, 'selected': selected, 'template_form': template_form, 'item_form': item_form, 'editing_item': editing_item, 'query': query, 'admin_section': 'shopping'})
+
+
+@never_cache
+@staff_member_required
+def signup_policy(request):
+    policy = get_object_or_404(SignupPolicy, pk=1)
+    form = SignupPolicyForm(request.POST if request.method == "POST" else None, instance=policy)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Signup policy saved. The updated policy is now shown on the signup and privacy pages.")
+        return redirect("admin_signup_policy")
+    return render(request, "planner/admin_signup_policy.html", {
+        "form": form, "policy": policy, "admin_section": "policy",
+    })

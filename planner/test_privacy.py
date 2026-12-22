@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Member, WeddingBudget
+from .models import Member, WeddingBudget, SignupPolicy
 from .privacy import PRIVACY_POLICY_VERSION
 
 
@@ -57,3 +57,80 @@ class MembershipPrivacyTests(TestCase):
         member.refresh_from_db()
         self.assertIsNone(member.privacy_accepted_at)
         self.assertEqual(member.privacy_policy_version, "")
+
+
+    def test_admin_policy_changes_appear_on_both_pages_and_record_new_version(self):
+        policy = SignupPolicy.objects.get(pk=1)
+        policy.content = "Updated signup policy.\n\n<script>alert('unsafe')</script>"
+        policy.save()
+        for name in ("signup", "privacy_policy"):
+            response = self.client.get(reverse(name))
+            self.assertContains(response, "Updated signup policy.")
+            self.assertNotContains(response, "<script>alert('unsafe')</script>")
+        data = self.signup_data()
+        data["privacy_accepted"] = "on"
+        self.client.post(reverse("signup"), data)
+        member = Member.objects.get(email=data["email"])
+        self.assertEqual(member.privacy_policy_version, policy.version)
+        policy.content = "Another revision"
+        policy.save()
+        member.refresh_from_db()
+        self.assertNotEqual(member.privacy_policy_version, policy.version)
+
+    def test_policy_admin_requires_permission(self):
+        user = get_user_model().objects.create_user(username="staff", is_staff=True)
+        self.client.force_login(user)
+        url = reverse("admin:planner_signuppolicy_change", args=[1])
+        self.assertEqual(self.client.get(url).status_code, 403)
+        user.is_superuser = True
+        user.save()
+        self.assertEqual(self.client.get(url).status_code, 200)
+        response = self.client.post(url, {"content": "Policy edited in admin", "_save": "Save"})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(SignupPolicy.objects.get(pk=1).content, "Policy edited in admin")
+
+
+class StaffSignupPolicyTests(TestCase):
+    def setUp(self):
+        self.url = reverse("admin_signup_policy")
+        self.staff = get_user_model().objects.create_user(username="policy-staff", is_staff=True)
+
+    def test_staff_can_edit_policy_in_application(self):
+        self.client.force_login(self.staff)
+        response = self.client.get(self.url)
+        self.assertContains(response, "Save policy")
+        self.assertContains(response, 'aria-current="page">Signup policy')
+        original_version = SignupPolicy.objects.get(pk=1).version
+        response = self.client.post(self.url, {"content": "Our updated application policy."})
+        self.assertRedirects(response, self.url)
+        policy = SignupPolicy.objects.get(pk=1)
+        self.assertNotEqual(policy.version, original_version)
+        for name in ("signup", "privacy_policy"):
+            self.assertContains(self.client.get(reverse(name)), "Our updated application policy.")
+
+    def test_blank_policy_is_rejected(self):
+        self.client.force_login(self.staff)
+        original = SignupPolicy.objects.get(pk=1)
+        response = self.client.post(self.url, {"content": "  "})
+        self.assertContains(response, "This field is required.")
+        original.refresh_from_db()
+        self.assertTrue(original.content)
+
+    def test_anonymous_nonstaff_and_inactive_staff_cannot_read_or_change_policy(self):
+        original = SignupPolicy.objects.get(pk=1).content
+        member = get_user_model().objects.create_user(username="ordinary-member")
+        inactive = get_user_model().objects.create_user(username="inactive-staff", is_staff=True, is_active=False)
+        for user in (None, member, inactive):
+            self.client.logout()
+            if user:
+                self.client.force_login(user)
+            for method in (self.client.get, self.client.post):
+                response = method(self.url, {"content": "Unauthorised change"})
+                self.assertEqual(response.status_code, 302)
+            self.assertEqual(SignupPolicy.objects.get(pk=1).content, original)
+
+    def test_policy_save_requires_csrf_token(self):
+        from django.test import Client
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.staff)
+        self.assertEqual(client.post(self.url, {"content": "Missing token"}).status_code, 403)

@@ -4,7 +4,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 
-from .models import DirectoryVenue, EventTemplate, SuggestedShoppingItem, SeatingTable, SeatingAssignment, Member, ShoppingListItem, Venue, WeddingBudget, WeddingEvent, WeddingGuest
+from .models import SignupPolicy, DirectoryVenue, EventTemplate, SuggestedShoppingItem, SeatingTable, SeatingAssignment, Member, ShoppingListItem, Venue, WeddingBudget, WeddingEvent, WeddingGuest
 
 
 class VerificationResendForm(forms.Form):
@@ -445,3 +445,11 @@ class SuggestedShoppingItemAdminForm(forms.ModelForm):
         model = SuggestedShoppingItem
         fields = ['name', 'list_category', 'quantity', 'notes']
         labels = {'list_category': 'Shopping category'}
+
+
+class SignupPolicyForm(forms.ModelForm):
+    class Meta:
+        model = SignupPolicy
+        fields = ("content",)
+        labels = {"content": "Policy text"}
+        widgets = {"content": forms.Textarea(attrs={"rows": 28})}

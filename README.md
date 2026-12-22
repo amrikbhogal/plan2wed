@@ -315,3 +315,17 @@ Guests see only their name, their hosts and their own invited event names, dates
 Treat each link/QR as private: anyone with it can view that guest's invitation and update their reply. **Replace link** invalidates the previous link and printed QR; **Disable link** revokes access while preserving the saved reply. Links are also unavailable when the host membership is inactive, the guest is deleted or no owned events remain assigned. Public pages disable caching and search indexing and avoid third-party assets. Last online reply time appears on the host's invitation page.
 
 Deploy **migrations 0029 and 0030** before restarting the updated app. Back up the production database, stop the existing service, pull the release, run `python manage.py migrate --noinput --settings=config.production` with the service environment and account, collect static files, and start the service. The migration adds nullable invitation tokens and reply timestamps; existing guests receive no public link until their host explicitly creates one. Rolling back code can leave the added columns in place.
+
+
+### Editable signup policy
+
+Active staff can open **Administration → Signup policy** in the application to
+edit the privacy notice as plain text. Saving publishes it immediately on signup
+and `/privacy/`, with escaped text and paragraph formatting. Each save assigns a
+new version identifier; existing members' acceptance records remain unchanged.
+Superusers and staff with the relevant model permission can also edit it in
+Django admin. Historical edited wording is not archived by this editor.
+
+Deploy migrations **0032–0033** before restarting. They create the policy record
+and seed the existing draft wording and version without changing member records.
+Back up the live database first; do not copy the local database to production.

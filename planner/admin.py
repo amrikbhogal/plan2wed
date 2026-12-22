@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import EventTemplate, SuggestedShoppingItem, DirectoryVenue, Member, ShoppingListItem, Venue, WeddingBudget, WeddingEvent, WeddingGuest
+from .models import SignupPolicy, EventTemplate, SuggestedShoppingItem, DirectoryVenue, Member, ShoppingListItem, Venue, WeddingBudget, WeddingEvent, WeddingGuest
 
 
 @admin.register(Member)
@@ -82,3 +82,15 @@ class EventTemplateAdmin(admin.ModelAdmin):
     search_fields = ('name', 'description')
     list_editable = ('order_reference', 'is_published')
     inlines = [SuggestedShoppingItemInline]
+
+
+@admin.register(SignupPolicy)
+class SignupPolicyAdmin(admin.ModelAdmin):
+    fields = ("content", "version", "updated_at")
+    readonly_fields = ("version", "updated_at")
+
+    def has_add_permission(self, request):
+        return super().has_add_permission(request) and not SignupPolicy.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False

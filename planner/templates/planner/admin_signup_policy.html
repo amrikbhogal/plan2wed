@@ -1,0 +1,19 @@
+{% extends 'planner/base.html' %}
+{% block title %}Signup policy · Plan2Wed{% endblock %}
+{% block content %}
+<main class="page dashboard admin-catalogue">
+  <div class="heading-row"><div><div class="eyebrow">Administration</div><h1>Signup policy</h1><p class="muted">Edit the privacy and data protection policy shown when members register.</p></div><a class="status-select" href="{% url 'privacy_policy' %}">View current policy</a></div>
+  {% include 'planner/includes/administration_nav.html' %}
+  <section class="card">
+    <h2>Policy text</h2>
+    <p>Saving publishes your changes immediately on the signup and privacy pages. Each save creates a new version identifier. Existing members keep their recorded acceptance version.</p>
+    <p class="muted">Last updated {{ policy.updated_at|date:"j F Y, H:i" }}</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% include 'planner/includes/detail_field.html' with field=form.content %}
+      <div class="form-actions"><button class="button" type="submit">Save policy</button><a class="status-select" href="{% url 'member_list' %}">Cancel</a></div>
+    </form>
+  </section>
+</main>
+{% endblock %}

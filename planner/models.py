@@ -15,6 +15,24 @@ def events_named(queryset, name):
     return queryset.alias(_event_name=Lower(Trim('name'))).filter(_event_name=name.strip().lower())
 
 
+class SignupPolicy(models.Model):
+    content = models.TextField(help_text="Plain text. Separate paragraphs with a blank line.")
+    version = models.CharField(max_length=32, editable=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "signup policy"
+        verbose_name_plural = "signup policy"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        self.version = uuid.uuid4().hex
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return "Privacy and data protection policy"
+
+
 class Member(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"

@@ -61,6 +61,7 @@ urlpatterns = [
     path('my-account/events/<int:event_id>/tables/', planner_views.table_plan, name='table_plan'),
     path('my-account/events/<int:event_id>/tables/export/', table_plan_export, name='table_plan_export'),
     path('my-account/events/<int:event_id>/tables/export.pdf', table_plan_export, {'pdf': True}, name='table_plan_pdf'),
+    path('administration/signup-policy/', catalogue_admin_views.signup_policy, name='admin_signup_policy'),
     path('administration/venues/', catalogue_admin_views.venues, name='admin_venues'),
     path('administration/shopping-lists/', catalogue_admin_views.shopping, name='admin_shopping'),
     path('members/', planner_views.member_list, name='member_list'),
