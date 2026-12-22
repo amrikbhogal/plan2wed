@@ -1,2 +1,9 @@
+{% load planner_policy %}
 <p class="muted">Version {{ policy.version }} · {{ policy.updated_at|date:"j F Y" }}</p>
-{{ policy.content|linebreaks }}
+{% for block in policy.content|policy_blocks %}
+  {% if block.heading %}
+    <h2 style="font-size:18px;font-weight:700;line-height:1.4;margin:22px 0 8px">{{ block.text }}</h2>
+  {% else %}
+    {{ block.text|linebreaks }}
+  {% endif %}
+{% endfor %}

@@ -134,3 +134,21 @@ class StaffSignupPolicyTests(TestCase):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.staff)
         self.assertEqual(client.post(self.url, {"content": "Missing token"}).status_code, 403)
+
+
+class PolicyHeadingTests(TestCase):
+    def test_existing_section_titles_are_headings_on_both_pages(self):
+        for name in ("signup", "privacy_policy"):
+            response = self.client.get(reverse(name))
+            self.assertContains(response, '<h2 style="font-size:18px;font-weight:700;line-height:1.4;margin:22px 0 8px">Who looks after your information</h2>', html=True)
+
+    def test_custom_headings_are_formatted_and_html_is_escaped(self):
+        policy = SignupPolicy.objects.get(pk=1)
+        policy.content = "## A new section\n\nBody text.\n\n## <script>alert(1)</script>"
+        policy.save()
+        for name in ("signup", "privacy_policy"):
+            response = self.client.get(reverse(name))
+            self.assertContains(response, '>A new section</h2>')
+            self.assertContains(response, '<p>Body text.</p>', html=True)
+            self.assertNotContains(response, '<script>alert(1)</script>')
+            self.assertContains(response, '&lt;script&gt;alert(1)&lt;/script&gt;')

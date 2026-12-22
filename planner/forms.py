@@ -452,4 +452,5 @@ class SignupPolicyForm(forms.ModelForm):
         model = SignupPolicy
         fields = ("content",)
         labels = {"content": "Policy text"}
+        help_texts = {"content": "Separate paragraphs with a blank line. For a section heading, use ## followed by a space and the heading on its own, with a blank line before and after."}
         widgets = {"content": forms.Textarea(attrs={"rows": 28})}
